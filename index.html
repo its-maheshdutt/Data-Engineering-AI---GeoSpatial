@@ -1,0 +1,1476 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&amp;family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<title>Geospatial Engineer Roadmap</title>
+<style>
+  :root{
+    --bg:#EDEFE6;
+    --surface:#FFFFFF;
+    --surface-2:#F5F6EE;
+    --ink:#1D2A22;
+    --muted:#5B6B5C;
+    --line:#D9DCCB;
+    --accent:#C15F2B;
+    --accent-strong:#9C4A1F;
+    --accent-soft:#F2E1D2;
+    --accent2:#2C6E76;
+    --accent2-soft:#DCEBEA;
+    --good:#26683C;
+    --good-soft:#DDEEE1;
+    --warn:#8A5A00;
+    --warn-soft:#F6E7C4;
+    --bad:#9E3232;
+    --bad-soft:#F4DCDA;
+    --shadow: 0 1px 2px rgba(29,42,34,0.07), 0 10px 26px -14px rgba(29,42,34,0.22);
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#12160F;
+      --surface:#1A2016;
+      --surface-2:#20271B;
+      --ink:#E7ECDD;
+      --muted:#9CAA93;
+      --line:#323A2A;
+      --accent:#E2793C;
+      --accent-strong:#F3A671;
+      --accent-soft:#332218;
+      --accent2:#63B4BB;
+      --accent2-soft:#1B2D2D;
+      --good:#71CB8B;
+      --good-soft:#1B2E21;
+      --warn:#E6BA55;
+      --warn-soft:#33290F;
+      --bad:#E58080;
+      --bad-soft:#371C1C;
+      --shadow: 0 1px 2px rgba(0,0,0,.5), 0 14px 30px -16px rgba(0,0,0,.65);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#12160F;
+    --surface:#1A2016;
+    --surface-2:#20271B;
+    --ink:#E7ECDD;
+    --muted:#9CAA93;
+    --line:#323A2A;
+    --accent:#E2793C;
+    --accent-strong:#F3A671;
+    --accent-soft:#332218;
+    --accent2:#63B4BB;
+    --accent2-soft:#1B2D2D;
+    --good:#71CB8B;
+    --good-soft:#1B2E21;
+    --warn:#E6BA55;
+    --warn-soft:#33290F;
+    --bad:#E58080;
+    --bad-soft:#371C1C;
+    --shadow: 0 1px 2px rgba(0,0,0,.5), 0 14px 30px -16px rgba(0,0,0,.65);
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:"Fraunces", Georgia, serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    text-wrap:balance;
+    margin:0;
+  }
+  .mono{font-family:"IBM Plex Mono", "SFMono-Regular", Menlo, monospace;}
+  a{color:var(--accent-strong);}
+  a:focus-visible, input:focus-visible{outline:2px solid var(--accent2);outline-offset:2px;}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px;}
+  @media (max-width:640px){ .wrap{padding:0 16px;} }
+
+  /* ---------- Hero ---------- */
+  .hero{padding:56px 0 36px;border-bottom:1px solid var(--line);}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:"IBM Plex Mono";font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--accent-strong);margin-bottom:18px;
+  }
+  .eyebrow::before{content:"◎";font-size:14px;}
+  .hero h1{font-size:clamp(30px,5vw,44px);line-height:1.08;max-width:18ch;}
+  .hero .dest{color:var(--accent-strong);}
+  .hero p.lede{max-width:60ch;color:var(--muted);font-size:16.5px;margin-top:16px;}
+  .meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;}
+  .meta-chip{
+    display:inline-flex;align-items:center;gap:6px;
+    background:var(--surface-2);border:1px solid var(--line);border-radius:999px;
+    padding:6px 14px;font-size:13px;color:var(--muted);font-family:"IBM Plex Mono";
+  }
+  .meta-chip b{color:var(--ink);font-weight:600;}
+
+  .spark{
+    margin-top:28px;max-width:720px;background:var(--surface);
+    border:1.5px dashed var(--accent);border-radius:var(--radius);padding:20px 22px;
+  }
+  .spark .label{font-family:"IBM Plex Mono";font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-strong);}
+  .spark h3{font-size:20px;margin:6px 0 6px;}
+  .spark p{margin:0 0 10px;color:var(--muted);font-size:14.5px;max-width:62ch;}
+  .spark ol{margin:0;padding-left:20px;font-size:14px;display:flex;flex-direction:column;gap:4px;}
+  .spark .fine{margin:12px 0 0;font-size:12.5px;}
+
+  nav.jump{display:flex;gap:6px;flex-wrap:wrap;margin-top:28px;}
+  nav.jump a{
+    font-size:13px;color:var(--muted);text-decoration:none;border:1px solid var(--line);
+    padding:6px 12px;border-radius:8px;background:var(--surface);
+  }
+  nav.jump a:hover{border-color:var(--accent);color:var(--accent-strong);}
+
+  section{padding:44px 0;}
+  section + section{border-top:1px solid var(--line);}
+  .section-head{margin-bottom:24px;}
+  .section-head .tag{
+    font-family:"IBM Plex Mono";font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--accent2);display:block;margin-bottom:8px;
+  }
+  .section-head h2{font-size:clamp(22px,3vw,28px);}
+  .section-head p{color:var(--muted);max-width:64ch;margin-top:8px;font-size:15px;}
+
+  /* ---------- Coverage table ---------- */
+  .table-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);}
+  table.cov{border-collapse:collapse;width:100%;min-width:700px;font-size:14px;}
+  table.cov th{
+    text-align:left;font-family:"IBM Plex Mono";font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--muted);font-weight:500;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surface-2);
+  }
+  table.cov td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top;}
+  table.cov tr:last-child td{border-bottom:none;}
+  table.cov td:first-child{font-weight:600;width:26%;}
+  table.cov td:nth-child(2){width:34%;color:var(--muted);}
+  .pill{
+    display:inline-block;font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.04em;
+    padding:2px 9px;border-radius:999px;margin-bottom:6px;font-weight:600;
+  }
+  .pill.ok{background:var(--good-soft);color:var(--good);}
+  .pill.part{background:var(--warn-soft);color:var(--warn);}
+  .pill.gap{background:var(--bad-soft);color:var(--bad);}
+  .note-box{
+    margin-top:16px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;
+    padding:14px 18px;font-size:14px;color:var(--muted);max-width:80ch;
+  }
+  .note-box b{color:var(--ink);}
+
+  /* ---------- Coordinates panel ---------- */
+  .coords{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  @media (max-width:720px){.coords{grid-template-columns:1fr;}}
+  .coord-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 22px 20px;box-shadow:var(--shadow);
+  }
+  .coord-card .readout{
+    font-family:"IBM Plex Mono";font-size:12px;color:var(--muted);
+    display:flex;justify-content:space-between;margin-bottom:14px;padding-bottom:12px;border-bottom:1px dashed var(--line);
+  }
+  .coord-card .readout .lat{color:var(--accent-strong);}
+  .coord-card h3{font-size:18px;margin-bottom:4px;}
+  .coord-card .role{font-size:13px;color:var(--muted);margin-bottom:14px;}
+  .skill-grp{margin-bottom:14px;}
+  .skill-grp h4{
+    font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);
+    font-family:"IBM Plex Mono";font-weight:500;margin:0 0 6px;
+  }
+  .skill-grp ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px;}
+  .skill-grp li{
+    background:var(--surface-2);border:1px solid var(--line);border-radius:7px;
+    padding:4px 9px;font-size:12.5px;color:var(--ink);
+  }
+  .coord-card.dest{border-color:var(--accent-soft);}
+  .coord-card.dest .skill-grp li{background:var(--accent-soft);border-color:transparent;color:var(--accent-strong);}
+
+  /* ---------- Cards used in research, AI rules, positioning ---------- */
+  .pos-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;}
+  @media (max-width:720px){.pos-grid{grid-template-columns:1fr;}}
+  .pos-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);}
+  .pos-card.wide{grid-column:1 / -1;}
+  .pos-card h3{font-size:16px;margin-bottom:10px;}
+  .pos-card p{font-size:14px;color:var(--muted);margin:0 0 10px;}
+  .pos-card p b{color:var(--ink);}
+  .title-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;}
+  .title-list li{
+    font-size:14px;background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:8px 12px;
+  }
+  .title-list li .role-name{font-weight:600;}
+  .source-list{font-size:12.5px;color:var(--muted);margin-top:6px;}
+  .source-list a{color:var(--muted);text-decoration:underline;}
+
+  .rules{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;}
+  @media (max-width:720px){.rules{grid-template-columns:1fr;}}
+  .rule{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);}
+  .rule .rn{font-family:"IBM Plex Mono";font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2);}
+  .rule h3{font-size:17px;margin:4px 0 8px;}
+  .rule p{margin:0;font-size:14px;color:var(--muted);}
+  .hygiene ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted);}
+  .hygiene li b{color:var(--ink);}
+
+  /* ---------- Build wall ---------- */
+  .build-group{font-family:"IBM Plex Mono";font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;}
+  .build-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px;}
+  @media (max-width:720px){.build-grid{grid-template-columns:1fr;}}
+  .build{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);
+    display:flex;flex-direction:column;gap:10px;
+  }
+  .build .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;}
+  .tagchip{
+    font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.06em;text-transform:uppercase;
+    background:var(--accent-soft);color:var(--accent-strong);border-radius:6px;padding:2px 8px;
+  }
+  .tagchip.phase{background:var(--accent2-soft);color:var(--accent2);}
+  /* .phase is also the name of the timeline row class, so reset what that rule gives the chip */
+  .tagchip.phase{display:block;grid-template-columns:none;gap:0;}
+  .tagchip{white-space:nowrap;align-self:flex-start;flex-shrink:0;}
+  .build h3{font-size:19px;}
+  .build p{margin:0;font-size:14px;color:var(--muted);}
+  .build .wow{font-size:13.5px;color:var(--ink);}
+  .build .wow b{font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-strong);margin-right:6px;}
+  .build .caveat{font-size:12.5px;}
+  .shipped{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:auto;padding-top:6px;border-top:1px dashed var(--line);}
+  .shipped input{width:16px;height:16px;accent-color:var(--accent);cursor:pointer;}
+  .shipped label{cursor:pointer;}
+
+  /* ---------- Journey overview ---------- */
+  .overview-bar{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 20px;margin-bottom:22px;box-shadow:var(--shadow);
+  }
+  .overview-bar .top-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;}
+  .overview-bar .top-row .label{font-family:"IBM Plex Mono";font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;}
+  .overview-bar .top-row .pct{font-family:"IBM Plex Mono";font-size:13px;color:var(--accent-strong);font-weight:600;}
+  .track{height:8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);margin-top:10px;overflow:hidden;}
+  .track-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-strong));width:0%;transition:width .4s ease;}
+  @media (prefers-reduced-motion: reduce){ .track-fill{transition:none;} }
+  .wp-strip{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;}
+  .wp-strip a{
+    flex:1 1 130px;text-decoration:none;color:var(--ink);
+    background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font-size:12px;
+  }
+  .wp-strip a .wp-n{font-family:"IBM Plex Mono";color:var(--accent2);display:block;font-size:11px;margin-bottom:2px;}
+
+  /* ---------- Route / phases ---------- */
+  .route{position:relative;display:flex;flex-direction:column;gap:26px;}
+  .route::before{
+    content:"";position:absolute;left:19px;top:10px;bottom:10px;width:2px;
+    background:repeating-linear-gradient(to bottom, var(--line) 0 6px, transparent 6px 12px);
+  }
+  @media (max-width:600px){ .route::before{left:14px;} }
+  .phase{display:grid;grid-template-columns:40px 1fr;gap:16px;}
+  @media (max-width:600px){ .phase{grid-template-columns:28px 1fr;} }
+  .wp-marker{
+    width:40px;height:40px;border-radius:50%;background:var(--surface);border:2px solid var(--accent);
+    display:flex;align-items:center;justify-content:center;font-family:"IBM Plex Mono";font-size:13px;
+    font-weight:600;color:var(--accent-strong);flex-shrink:0;position:relative;z-index:1;
+  }
+  @media (max-width:600px){ .wp-marker{width:28px;height:28px;font-size:10px;} }
+  .phase-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;box-shadow:var(--shadow);min-width:0;
+  }
+  .phase-card .ph-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:12px;}
+  .phase-card h3{font-size:20px;}
+  .phase-card .ph-time{
+    font-family:"IBM Plex Mono";font-size:12px;color:var(--muted);white-space:nowrap;
+    background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:4px 11px;
+  }
+  .ship{
+    background:var(--accent-soft);border-radius:10px;padding:12px 16px;font-size:14px;margin-bottom:14px;
+  }
+  .ship b{font-family:"IBM Plex Mono";font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent-strong);display:block;margin-bottom:4px;}
+  .ship .side{display:block;margin-top:6px;font-size:13px;color:var(--muted);}
+  .phase-card .objective{color:var(--muted);font-size:14.5px;margin:0 0 16px;max-width:64ch;}
+  .sub{font-family:"IBM Plex Mono";font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;}
+  .stack-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+  .stack-row .chip{
+    font-family:"IBM Plex Mono";font-size:12px;background:var(--accent2-soft);color:var(--accent2);
+    border-radius:6px;padding:3px 9px;
+  }
+  .checklist{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:8px;}
+  .checklist li{display:flex;align-items:flex-start;gap:10px;font-size:14px;}
+  .checklist input[type="checkbox"]{
+    margin-top:3px;width:16px;height:16px;accent-color:var(--accent);flex-shrink:0;cursor:pointer;
+  }
+  .checklist label{cursor:pointer;}
+  .checklist input:checked + label{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line);}
+  .foundation-note{
+    background:var(--accent2-soft);border-radius:10px;
+    padding:12px 16px;font-size:14px;margin-bottom:16px;
+  }
+  .foundation-note b{font-family:"IBM Plex Mono";font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent2);display:block;margin-bottom:4px;}
+  .ai-block{
+    border:1px solid var(--accent2);border-radius:10px;padding:14px 16px 4px;margin-bottom:6px;
+  }
+  .ai-block .ai-title{
+    display:block;font-family:"IBM Plex Mono";font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;
+    color:var(--accent2);margin-bottom:4px;font-weight:600;
+  }
+  .ai-block p{margin:0 0 10px;font-size:13.5px;color:var(--muted);}
+  .cert-note{margin-top:12px;font-size:13px;color:var(--muted);}
+  .cert-note .badge{
+    display:inline-flex;align-items:center;gap:5px;background:var(--accent-soft);color:var(--accent-strong);
+    font-family:"IBM Plex Mono";font-size:11.5px;border-radius:6px;padding:2px 8px;margin-right:6px;
+  }
+  .watch-note{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted);}
+  .watch-note b{color:var(--ink);font-family:"IBM Plex Mono";font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:6px;}
+
+  footer{padding:36px 0 64px;color:var(--muted);font-size:13px;max-width:80ch;}
+  footer .rule-line{border-top:1px dashed var(--line);margin-bottom:20px;}
+  footer p{margin:0 0 10px;}
+
+  /* ---------- Print layout (A4) ---------- */
+  .print-btn{
+    font:600 13px "IBM Plex Sans", system-ui, sans-serif;color:var(--accent-strong);background:var(--surface);
+    border:1.5px solid var(--accent);border-radius:8px;padding:7px 14px;cursor:pointer;margin-top:18px;
+  }
+  .print-btn:hover{background:var(--accent-soft);}
+  .print-only{display:none;}
+  @page{size:A4;margin:14mm 13mm 17mm;}
+  @media print{
+    html:root:root:root{
+      --bg:#fff;--surface:#fff;--surface-2:#F6F6F1;--ink:#1D2A22;--muted:#4A584B;--line:#C9CDBB;
+      --accent:#C15F2B;--accent-strong:#8E4119;--accent-soft:#F7EADF;--accent2:#245F66;--accent2-soft:#E4EFEE;
+      --good:#26683C;--good-soft:#E3F0E6;--warn:#7A4F00;--warn-soft:#F8EDCF;--bad:#9E3232;--bad-soft:#F7E3E1;
+      --shadow:none;--radius:8px;
+    }
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    body{background:#fff;font-size:10.5pt;line-height:1.42;}
+    .wrap{max-width:none;padding:0;}
+    .screen-only,nav.jump,.print-btn,.overview-bar .top-row,.overview-bar .track,.route::before{display:none !important;}
+    .print-only{display:inline;}
+    a{color:inherit;text-decoration:none;}
+    .source-list a{text-decoration:underline;}
+
+    /* hero */
+    .hero{padding:0 0 14px;}
+    .hero h1{font-size:27px;max-width:none;}
+    .hero p.lede{font-size:12px;max-width:none;margin-top:10px;}
+    .meta-row{margin-top:12px;gap:6px;}
+    .meta-chip{padding:3px 10px;font-size:10.5px;background:#fff;}
+    .spark{margin-top:14px;max-width:none;padding:12px 16px;break-inside:avoid;}
+    .spark h3{font-size:16px;}
+    .spark p,.spark ol{font-size:11.5px;}
+
+    /* sections */
+    section{padding:20px 0;}
+    section + section{border-top:none;}
+    #coverage,#builds,#overview,#positioning{break-before:page;}
+    .section-head{margin-bottom:14px;break-after:avoid;}
+    .section-head h2{font-size:21px;}
+    .section-head p{font-size:11.5px;max-width:none;}
+    h2,h3,h4,.sub,.build-group{break-after:avoid;}
+
+    /* cards: flat, no shadow, never split */
+    .table-wrap{overflow:visible;border-radius:6px;}
+    table.cov{min-width:0;font-size:10.5px;}
+    table.cov thead{display:table-header-group;}
+    table.cov tr,.coord-card,.pos-card,.rule,.build,.note-box,.ship,.foundation-note,.ai-block,
+    .checklist li,.title-list li,.skill-grp,.watch-note{break-inside:avoid;}
+    .coords,.pos-grid,.rules,.build-grid{display:block;column-count:2;column-gap:12px;}
+    .coords > *,.pos-grid > *,.rules > *,.build-grid > *{display:block;margin:0 0 12px;break-inside:avoid;}
+    .pos-card.wide{column-span:all;}
+    .build{display:block;}
+    .build > * + *{margin-top:8px;}
+    .shipped{margin-top:8px;padding-top:6px;display:flex;}
+    .build-grid{margin-bottom:18px;}
+    .pos-card,.rule,.build,.coord-card,.phase-card{padding:14px 16px;}
+    .pos-card p,.rule p,.build p,.hygiene ul,.checklist li,.note-box{font-size:11px;}
+    .build .wow{font-size:11px;}
+    .skill-grp li,.stack-row .chip{font-size:10.5px;}
+    .stack-row .chip{background:#fff;border:1px solid var(--accent2);}
+    .tagchip{border:1px solid var(--accent-strong);background:#fff;}
+    .tagchip.phase{border-color:var(--accent2);}
+
+    /* route: one phase per page, no timeline rail */
+    .route{gap:0;}
+    .phase{grid-template-columns:34px 1fr;gap:10px;break-before:page;}
+    #p1{break-before:auto;margin-top:0;}
+    .wp-marker{width:32px;height:32px;font-size:11px;}
+    .phase-card{break-inside:auto;}
+    .phase-card h3{font-size:18px;}
+    .phase-card .objective{font-size:11.5px;max-width:none;}
+    .ship,.foundation-note{font-size:11px;}
+    .ai-block p,.cert-note,.watch-note{font-size:11px;}
+    .wp-strip a{font-size:10.5px;padding:6px 8px;}
+
+    /* tick boxes you can fill in by pen */
+    .checklist input[type="checkbox"],.shipped input{
+      -webkit-appearance:none;appearance:none;width:12px;height:12px;border:1.3px solid var(--ink);
+      border-radius:2px;background:#fff;margin-top:3px;position:relative;flex-shrink:0;
+    }
+    .checklist input:checked::after,.shipped input:checked::after{
+      content:"\2713";position:absolute;left:1px;top:-4px;font-size:13px;color:var(--accent-strong);font-weight:700;
+    }
+    .checklist input:checked + label{text-decoration:none;color:var(--muted);}
+    .checklist{gap:6px;}
+    .shipped{font-size:11px;}
+    footer{padding:14px 0 0;max-width:none;font-size:10px;}
+    .section-head{break-inside:avoid;}
+    .overview-bar{display:none;}
+    .tagchip.phase{display:block;grid-template-columns:none;break-before:auto;}
+    table.cov td,table.cov th{padding:8px 12px;}
+    #coverage .note-box{margin-top:10px;}
+    .section-head .tag{break-after:avoid;}
+    .build{padding:11px 14px;}
+    .build h3{font-size:16px;}
+    .build p,.build .wow,.build .caveat{font-size:10.5px;}
+    .build-group{margin-bottom:8px;}
+    .phase-card{padding:14px 16px;}
+    .phase-card .ph-head{margin-bottom:8px;}
+    .ship,.foundation-note{padding:8px 12px;margin-bottom:9px;font-size:10.5px;}
+    .phase-card .objective{margin-bottom:9px;}
+    .stack-row{margin-bottom:9px;}
+    .checklist{margin-bottom:9px;gap:4px;}
+    .checklist li{font-size:10.5px;}
+    .ai-block{padding:10px 14px 2px;}
+    .ai-block p{margin-bottom:6px;}
+  }
+
+  /* ---------- Proof habit, week by week, exit tests ---------- */
+  .wk-block{margin-top:18px;border-top:1px dashed var(--line);padding-top:14px;display:flex;flex-direction:column;gap:14px;}
+  details.wk{border:1px solid var(--line);border-radius:10px;background:var(--surface-2);}
+  details.wk summary{cursor:pointer;padding:10px 14px;font-family:"IBM Plex Mono";font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent2);font-weight:600;}
+  details.wk[open] summary{border-bottom:1px solid var(--line);}
+  table.wk-table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  table.wk-table td{padding:9px 14px;border-bottom:1px solid var(--line);vertical-align:top;}
+  table.wk-table tr:last-child td{border-bottom:none;}
+  table.wk-table td:first-child{font-family:"IBM Plex Mono";font-size:12px;color:var(--accent-strong);white-space:nowrap;width:1%;}
+  table.wk-table td:nth-child(2){font-weight:600;white-space:nowrap;width:1%;}
+  .deliv .sub{margin-bottom:8px;}
+  .exit{background:var(--good-soft);border-radius:10px;padding:12px 16px;font-size:14px;}
+  .exit b{font-family:"IBM Plex Mono";font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--good);display:block;margin-bottom:4px;}
+  .exit label.pass{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;cursor:pointer;}
+  .exit input{width:16px;height:16px;accent-color:var(--good);cursor:pointer;}
+  table.hab{width:100%;border-collapse:collapse;font-size:13.5px;}
+  table.hab th{text-align:left;font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;padding:6px 8px 6px 0;border-bottom:1px solid var(--line);}
+  table.hab td{padding:7px 8px 7px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted);}
+  table.hab td:first-child{font-weight:600;color:var(--ink);white-space:nowrap;}
+  table.hab tr:last-child td{border-bottom:none;}
+  .callout{background:var(--accent-soft);border-radius:10px;padding:10px 14px;font-size:13.5px;margin:12px 0 0;color:var(--ink);}
+
+  /* ---------- Engineer first, then solution architect ---------- */
+  .stage-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;}
+  @media (max-width:720px){.stage-grid{grid-template-columns:1fr;}}
+  .stage{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);}
+  .stage .sn{font-family:"IBM Plex Mono";font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent2);}
+  .stage h3{font-size:18px;margin:4px 0 2px;}
+  .stage .when{font-size:12.5px;color:var(--muted);margin:0 0 8px;font-family:"IBM Plex Mono";}
+  .stage p{margin:0 0 8px;font-size:14px;color:var(--muted);}
+  .stage .gate{background:var(--good-soft);border-radius:8px;padding:8px 12px;font-size:13px;color:var(--ink);margin:0;}
+  .arch-lens{background:var(--accent2-soft);border-radius:10px;padding:10px 16px;font-size:14px;margin-bottom:14px;}
+  .arch-lens b{font-family:"IBM Plex Mono";font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--accent2);display:block;margin-bottom:3px;}
+  .fl-group + .fl-group{margin-top:14px;}
+  .fl-group h4{margin:0 0 6px;font-family:"IBM Plex Mono";font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;}
+  .offers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px;}
+  @media (max-width:720px){.offers{grid-template-columns:1fr;}}
+  .offer{border:1px dashed var(--accent);border-radius:10px;padding:12px 14px;font-size:13.5px;color:var(--muted);}
+  .offer b{display:block;color:var(--ink);font-family:"Fraunces",Georgia,serif;font-size:15.5px;margin-bottom:4px;}
+  .mk dt{font-weight:600;margin-top:10px;font-size:14px;}
+  .mk dd{margin:2px 0 0;font-size:13.5px;color:var(--muted);}
+  .mk dd a{color:var(--muted);text-decoration:underline;}
+
+  /* ---------- Print additions for merged sections ---------- */
+  @media print{
+    details.wk{background:#fff;}
+    details.wk summary{list-style:none;}
+    table.wk-table,table.hab{font-size:10.5px;}
+    table.wk-table tr,table.hab tr,.stage,.offer,.exit,.arch-lens,.fl-group,.deliv{break-inside:avoid;}
+    .stage-grid{gap:10px;}
+    .stage{padding:12px 14px;box-shadow:none;}
+    .stage p,.stage .gate,.offer,.mk dd,.mk dt,.callout{font-size:10.5px;}
+    .offers{gap:8px;}
+    #architect,#habit{break-before:page;}
+    .wk-block{margin-top:10px;padding-top:10px;gap:10px;}
+    .exit{font-size:10.5px;padding:8px 12px;}
+    .arch-lens{font-size:10.5px;padding:7px 12px;margin-bottom:9px;}
+    .mk a{color:inherit;}
+  }
+
+  /* ---------- Reading edition: continuous flow, no forced page breaks ---------- */
+  @media print{
+    #coverage,#builds,#overview,#positioning,#architect,#habit,.phase{break-before:auto !important;}
+    #p1{break-before:auto;}
+    section{padding:9px 0;}
+    .phase-card{break-inside:auto;}
+    .phase{margin-bottom:6px;}
+    .phase-card .ph-head,.wp-marker{break-after:avoid;}
+    .ai-block,.exit,.deliv,.ship,.foundation-note,.arch-lens,details.wk{break-inside:avoid;}
+    table.wk-table{break-inside:auto;}
+    table.wk-table tr{break-inside:avoid;}
+    #positioning .pos-card{padding:10px 14px;margin-bottom:8px;}
+    #positioning .title-list li{margin-bottom:6px;}
+    footer{padding:4px 0 0 !important;break-inside:auto;break-before:avoid;}
+    #positioning .pos-grid{column-count:auto;display:grid;grid-template-columns:1.1fr .9fr;gap:12px;align-items:start;}
+    footer .rule-line{margin-bottom:8px;}
+    .wrap{padding-bottom:0 !important;margin-bottom:0 !important;}
+    body{padding-bottom:0 !important;}
+  }
+
+  /* ---------- Deep work and planning lens ---------- */
+  .plan-lens,.dw-lens{border-radius:10px;padding:10px 16px;font-size:14px;margin-bottom:14px;}
+  .plan-lens{background:var(--good-soft);}
+  .dw-lens{background:var(--accent-soft);}
+  .plan-lens b,.dw-lens b{font-family:"IBM Plex Mono";font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:3px;}
+  .plan-lens b{color:var(--good);}
+  .dw-lens b{color:var(--accent-strong);}
+  .plan-lens .checklist{margin:8px 0 0;}
+  .dw-rules{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;}
+  .dw-rules li{font-size:13.5px;color:var(--muted);}
+  .dw-rules li b{color:var(--ink);}
+  table.pm{width:100%;border-collapse:collapse;font-size:13.5px;}
+  table.pm td{padding:7px 8px 7px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted);}
+  table.pm td:first-child{font-weight:600;color:var(--ink);white-space:nowrap;}
+  table.pm td:nth-child(3){white-space:nowrap;font-family:"IBM Plex Mono";font-size:12px;}
+  table.pm tr:last-child td{border-bottom:none;}
+  @media print{
+    .plan-lens,.dw-lens,.dw-rules li{break-inside:avoid;}
+    #planning{break-before:page !important;}
+    .plan-lens,.dw-lens{font-size:10.5px;padding:7px 12px;margin-bottom:9px;}
+    .dw-rules li,table.pm{font-size:10.5px;}
+  }
+
+  /* ---------- Course map ---------- */
+  .course-lens{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-size:14px;margin-bottom:14px;}
+  .course-lens b{font-family:"IBM Plex Mono";font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:block;margin-bottom:3px;}
+  .course-lens .checklist{margin:6px 0 0;}
+  table.cm{width:100%;border-collapse:collapse;font-size:13px;}
+  table.cm th{text-align:left;font-family:"IBM Plex Mono";font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;padding:6px 8px 6px 0;border-bottom:1px solid var(--line);}
+  table.cm td{padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--muted);}
+  table.cm td:first-child{font-weight:600;color:var(--ink);}
+  table.cm td:nth-child(2){white-space:nowrap;color:var(--ink);}
+  table.cm tr:last-child td{border-bottom:none;}
+  .cm-wrap{overflow-x:auto;}
+  @media print{
+    .course-lens{break-inside:avoid;font-size:10.5px;padding:7px 12px;margin-bottom:9px;}
+    table.cm{font-size:10px;}
+    table.cm tr{break-inside:avoid;}
+    #courses{break-before:auto;}
+  }
+
+  /* ---------- Six-month plan, market skills, career ---------- */
+  .month{display:grid;grid-template-columns:40px 1fr;gap:16px;margin-bottom:22px;}
+  @media (max-width:600px){ .month{grid-template-columns:28px 1fr;} }
+  .month .stage-line{font-family:"IBM Plex Mono";font-size:12px;color:var(--accent2);letter-spacing:.04em;margin:0 0 10px;}
+  .month .sub{margin:14px 0 6px;}
+  .chip.mkt{background:var(--good-soft);color:var(--good);border-color:transparent;}
+  .money-lens,.gap-lens,.cut-first,.proof-line{border-radius:10px;padding:10px 16px;font-size:14px;margin-bottom:14px;}
+  .money-lens{background:var(--warn-soft);}
+  .gap-lens{background:var(--surface-2);border:1px solid var(--line);}
+  .cut-first{background:var(--bad-soft);}
+  .proof-line{background:var(--accent2-soft);margin-bottom:0;}
+  .money-lens b,.gap-lens b,.cut-first b,.proof-line b{font-family:"IBM Plex Mono";font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:3px;}
+  .money-lens b{color:var(--warn);}
+  .gap-lens b{color:var(--muted);}
+  .cut-first b{color:var(--bad);}
+  .proof-line b{color:var(--accent2);}
+  .money-lens .checklist,.gap-lens .checklist{margin:6px 0 0;}
+  .legacy-note{background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:10px 16px;font-size:14px;margin:0 0 18px;}
+  .cert-note.fix{background:var(--warn-soft);border-radius:10px;padding:10px 16px;font-size:14px;}
+  @media print{
+    .month{grid-template-columns:34px 1fr;gap:10px;break-before:auto;}
+    .month .phase-card{break-inside:auto;}
+    .money-lens,.gap-lens,.cut-first,.proof-line{break-inside:avoid;font-size:10.5px;padding:7px 12px;margin-bottom:9px;}
+    .month .stage-line{font-size:10px;}
+    #sixmonths,#market,#extension,#career{break-before:auto;}
+    .legacy-note{font-size:10.5px;}
+  }
+
+  table.cm td:first-child{white-space:nowrap;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<span class="eyebrow">Field brief · Mahesh Dutt Lingamgunta</span>
+<h1>From GIS consultant to <span class="dest">AI-native geospatial data engineer</span></h1>
+<p class="lede">A build-first plan made from your CV, your earlier portfolio plans, your own list of interests and a read of current job postings. The core runs in six months, one build a month, and a 12-month path takes you on to solution architect and freelance work. Every build teaches the engineering it demands, and puts AI into how you work as well as what you make. Protected deep-work blocks and a planning lens keep the thinking sharp and the work close to urban planning.</p>
+<div class="meta-row">
+<span class="meta-chip"><b>10-15 hrs/wk</b> · aggressive pace</span>
+<span class="meta-chip"><b>6 months</b> core · 12-month path</span>
+<span class="meta-chip"><b>Azure</b> first, AWS second</span>
+<span class="meta-chip"><b>AI in every phase</b></span>
+<span class="meta-chip"><b>Fundamentals first</b></span>
+<span class="meta-chip"><b>Engineer first</b>, architect next</span><span class="meta-chip"><b>Deep work</b> and a planning lens</span></div>
+<button class="print-btn" onclick="window.print()" type="button">Print or save as PDF</button>
+<div class="spark">
+<span class="label">Optional warm-up before month 1</span>
+<h3>Field Watch v0: your first ship in 7 days</h3>
+<p>A satellite look at one field near Tirupati, with plain-language notes in Telugu and English. Small enough for a week, and it touches geo, cloud-style data access and AI at once.</p>
+<ol>
+<li>Draw a small polygon around one field in QGIS and save it as GeoJSON.</li>
+<li>Pull a year of Sentinel-2 images for it from a public STAC API (Earth Search or Microsoft Planetary Computer), cloud cover under 20%.</li>
+<li>Compute NDVI for each date and plot the season as a line.</li>
+<li>Add daily rainfall and temperature from Open-Meteo or NASA POWER on the same chart.</li>
+<li>Send the numbers (not the images) to an LLM and ask for a five-line summary in Telugu and English, with the numbers printed beside it.</li>
+<li>Publish the notebook and one screenshot, and note what surprised you.</li>
+</ol>
+<p class="fine">Public data only. This is a learning demo, not agronomic advice: check anything you would act on with a local agronomist.</p>
+</div>
+<nav class="jump"><a href="#coverage">Coverage check</a>
+<a href="#position">Where you stand</a>
+<a href="#research">Market &amp; research</a>
+<a href="#ai">AI rules</a>
+<a href="#market">Market skills</a>
+<a href="#sixmonths">Six months</a>
+<a href="#extension">Months 7-12</a>
+<a href="#career">Career &amp; money</a>
+<a href="#habit">Proof habit</a>
+<a href="#builds">Build wall</a>
+<a href="#courses">Courses</a>
+<a href="#planning">Planning lens</a>
+<a href="#architect">Architect path</a>
+<a href="#positioning">Positioning</a>
+<a href="#overview">12-month detail</a>
+</nav>
+</header>
+<section id="coverage">
+<div class="section-head">
+<span class="tag">Honest check</span>
+<h2>Does the plan cover what you asked for?</h2>
+<p>I checked the roadmap against your six goals, your two new asks, and the plans already in your project: the 5-month portfolio plan, the 21 exercises and the 6-month market plan. Most of it held. The AI work and the excitement were the weak spots, and both are rebuilt below.</p>
+</div>
+<div class="table-wrap">
+<table class="cov">
+<thead>
+<tr><th>What you asked for</th><th>Before this update</th><th>Now</th></tr>
+</thead>
+<tbody>
+<tr>
+<td>Solve real data engineering problems</td>
+<td><span class="pill ok">COVERED</span><br/>Flagships in phases 2 to 4.</td>
+<td>Each phase now starts from a build you care about, run on real open data (see the Build wall).</td>
+</tr>
+<tr>
+<td>Develop data pipelines</td>
+<td><span class="pill ok">COVERED</span><br/>Phase 2: Airflow, dbt, quality checks, CI.</td>
+<td>Adds LLM steps inside pipelines, scored against a golden test set (A2).</td>
+</tr>
+<tr>
+<td>Build and customise geo data products</td>
+<td><span class="pill ok">COVERED</span><br/>Phase 5: API, web map, QGIS plugin.</td>
+<td>The Plan Reader product adds cited answers, and refusals when the source is silent.</td>
+</tr>
+<tr>
+<td>Data architecture connected to software and pipelines</td>
+<td><span class="pill ok">COVERED</span><br/>Phase 4 and the Azure phase.</td>
+<td>Adds agent-facing interfaces (MCP servers) and data contracts, which is where architecture is heading.</td>
+</tr>
+<tr>
+<td>Python, cloud, SQL and Postgres pro</td>
+<td><span class="pill part">PARTIAL</span><br/>Strong on tuning and Azure. Nothing on SQL with AI.</td>
+<td>Adds vectors, hybrid search and RAG inside Postgres (A3), which is also the core of DP-800 on your list.</td>
+</tr>
+<tr>
+<td>Plug data products into web and desktop apps</td>
+<td><span class="pill ok">COVERED</span><br/>Phase 5: MapLibre, PyQGIS.</td>
+<td>An agent that calls your API as tools, with a human approval step before any write (A5).</td>
+</tr>
+<tr>
+<td>AI integration on par with engineering</td>
+<td><span class="pill part">PARTIAL</span><br/>AI sat in the last phase only.</td>
+<td>AI practice in all six phases: coding with discipline, LLMs in pipelines, RAG, MCP servers, evals and guardrails.</td>
+</tr>
+<tr>
+<td>Stay relevant in the age of AI</td>
+<td><span class="pill part">PARTIAL</span><br/>Foundation-model content, but no evals, no policy, no habit of measuring.</td>
+<td>Four working rules, a model-swap design rule, and AI hygiene taken from your employer's policy.</td>
+</tr>
+<tr>
+<td>Build real things that excite you, from all your aspirations</td>
+<td><span class="pill gap">GAP</span><br/>Flagships mirrored work projects.</td>
+<td>Six builds and three side quests across agriculture, urban planning, utilities, offshore, LIDAR, India land data and climbing.</td>
+</tr>
+<tr>
+<td>Reuse your earlier plans</td>
+<td><span class="pill part">PARTIAL</span><br/>Not reconciled with the roadmap.</td>
+<td>Your five portfolio projects return as upgraded builds (grid dashboard, ETL, heat map, warehouse, GeoBot). Tick what you already finished.</td>
+</tr>
+<tr><td>Solution architect after engineering, for freelancing</td><td><span class="pill part">PARTIAL</span><br/>Architect titles were listed, but there was no staged path and nothing for freelance work.</td><td>A dedicated section with three stage gates, an architect focus per phase, a freelance checklist, example offers and market notes to verify.</td></tr><tr><td>Deep work, logical thinking and urban planning with AI</td><td><span class="pill part">PARTIAL</span><br/>The builds used urban data, but there was no planning craft and no protected focus time.</td><td>Two protected deep-work blocks a week, a deep-work target and a planning lens per phase, two planning flagships, planning methods and a 20-question planning test.</td></tr><tr><td>Skills from current job postings (8 postings)</td><td><span class="pill part">PARTIAL</span><br/>Python, SQL, pipelines, Azure and AI were covered. ArcGIS, Scrum, streaming and pre-sales were missing.</td><td>A market skills table, and each month names the skills it lets you claim.</td></tr><tr><td>Role switch or promotion to Esri-type companies</td><td><span class="pill part">PARTIAL</span><br/>Job titles were listed, and nothing prepared you for the application.</td><td>A Utility Network mapping document in month 4, an application pack and a gap list in month 6. Light touch, not a deep Esri track.</td></tr><tr><td>A 6-month plan in one-month steps</td><td><span class="pill gap">GAP</span><br/>The plan ran 12 months in six phases.</td><td>Six months, one build a month, with weekly steps, exit tests and a cut-first list. Months 7 to 12 extend it.</td></tr></tbody>
+</table>
+</div>
+<div class="note-box"><b>Also noticed in your project files.</b> Your 6-month plan puts FME and Azure at the top of what Dutch employers ask for. FME is already part of your day job, so treat it as a strength to keep sharp and a source of real pipeline patterns. Azure is Phase 3. DP-800 (SQL AI Developer Associate) was on your list for 24 October: tick it off in Phase 3, or re-plan it if it slipped.</div><div class="note-box"><b>Second opinion, merged.</b> You ran this roadmap through another assistant. It kept the same six builds and phase order. From it I adopted weekly milestones, an exit test per phase, an architecture pack per build, a score every four weeks, a scope-first rule and a flagship versus supporting split. I kept what it left out: the fundamentals (CRS by hand, indexes, CAP), AI as part of your own workflow, the side quests and the market and pay evidence. Its references and claims were not independently checked.</div>
+</section>
+<section id="position">
+<div class="section-head">
+<span class="tag">Where you're standing</span>
+<h2>Current position vs. destination</h2>
+<p>You are not starting from zero. Four years at Spatial Eye across TenneT, Alliander, Stedin and PWN is a real foundation. The gap is software-engineering depth, cloud-native architecture, AI engineering, and the last mile of turning a pipeline into a product.</p>
+</div>
+<div class="coords" id="destination">
+<div class="coord-card">
+<div class="readout"><span class="lat">52.19°N, 5.97°E</span><span>NOW</span></div>
+<h3>GIS &amp; Geo-Data Consultant</h3>
+<div class="role">4 yrs · Spatial Eye · TenneT / Alliander / Stedin / PWN</div>
+<div class="skill-grp">
+<h4>Domain</h4>
+<ul><li>Utility networks (electric/water)</li><li>Urban &amp; regional planning</li><li>IMKL / INSPIRE / AVG-GDPR</li><li>Agile cross-team delivery</li></ul>
+</div>
+<div class="skill-grp">
+<h4>Spatial data &amp; DB</h4>
+<ul><li>PostgreSQL / PostGIS</li><li>SQL</li><li>WFS / GeoServer</li><li>CBS · BRO · BRK · PDOK</li></ul>
+</div>
+<div class="skill-grp">
+<h4>Python &amp; tooling</h4>
+<ul><li>GeoPandas · Rasterio · GDAL</li><li>Pandas · NumPy · Xarray · PySAL</li><li>FME ETL</li><li>QGIS · ArcGIS Pro · S3</li></ul>
+</div>
+</div>
+<div class="coord-card dest">
+<div class="readout"><span class="lat">TARGET LOCK</span><span>+12mo</span></div>
+<h3>AI-native Geospatial Data Engineer</h3>
+<div class="role">The rare overlap: domain depth × modern data platform × AI engineering. Next step: solution architect, for freelance work.</div>
+<div class="skill-grp">
+<h4>Your six goals, mapped</h4>
+<ul>
+<li>① Solve real data-eng problems</li>
+<li>② Build pipelines</li>
+<li>③ Ship geo data products</li>
+<li>④ Design data architecture</li>
+<li>⑤ Python / cloud / SQL pro</li>
+<li>⑥ Plug into web &amp; desktop apps</li>
+</ul>
+</div>
+<div class="skill-grp">
+<h4>New stack, at a glance</h4>
+<ul><li>Airflow · dbt</li><li>Azure (ADF, Databricks, AKS)</li><li>Sedona · GeoParquet · STAC</li><li>FastAPI · MapLibre · PyQGIS</li><li>pgvector · RAG · MCP · evals</li></ul>
+</div>
+</div>
+</div>
+</section>
+<section id="research">
+<div class="section-head">
+<span class="tag">Checked, not guessed</span>
+<h2>What the 2026 market and the research actually say</h2>
+<p>Frameworks age out in a couple of years. The reasoning underneath them does not. So the plan weights the parts that outlast any one tool (math, data-structure and database theory, distributed-systems trade-offs, geodesy) at least as heavily as the tool of the month. Phase 1 is written to that rule.</p>
+</div>
+<div class="pos-grid">
+<div class="pos-card">
+<h3>Market signals (2026)</h3>
+<p><b>Engineering, not analysis, is where the pay is.</b> Across 343 disclosed 2026 postings, geospatial software and data-engineering roles top every other geospatial job family, ahead of GIS analysis, cartography and remote sensing. Python, cloud platforms and backend skills are named as the drivers of the jump to senior pay.</p>
+<p><b>Analysis is moving into the cloud warehouse.</b> Continental-scale spatial analytics increasingly runs inside cloud data platforms instead of being exported to desktop GIS. That is what phases 3 and 4 are for.</p>
+<p><b>Open data is consolidating around AI grounding.</b> Overture Maps' entity IDs (GERS) are being adopted so AI pipelines can point to verified real-world places instead of guessing. Microsoft reports measurable address-accuracy gains from switching.</p>
+<p><b>Digital twins are becoming a compliance requirement</b> for asset-heavy sectors, which includes the utility clients you already serve. Phase 4 is built around one.</p>
+<p class="source-list">Sources: <a href="https://www.geo-careers.com/posts/geospatial-salaries-2026/" rel="noopener" target="_blank">GEO CAREERS, Geospatial Salaries 2026</a> · <a href="https://biomedware.com/5-geospatial-trends/" rel="noopener" target="_blank">BioMedware, 5 Geospatial Trends for 2026</a> · <a href="https://www.prnewswire.com/news-releases/overture-maps-foundation-reaches-50-members-as-industry-converges-on-open-data-to-ground-ai-302823414.html" rel="noopener" target="_blank">Overture Maps Foundation, 50-member release</a></p>
+</div>
+<div class="pos-card">
+<h3>Academic frontier</h3>
+<p><b>The field has moved from "build a model" to "adapt one."</b> Remote-sensing foundation models (Clay, Prithvi and others built on vision transformers) are pretrained starting points that get fine-tuned or prompted per task. A 2025 survey of multimodal geospatial foundation models tracks the shift from few-shot to zero-shot transfer.</p>
+<p><b>The same survey is direct about the gaps:</b> weak generalization across sensors and resolutions, poor interpretability for high-stakes use, and real compute and privacy limits. A pretrained model fixes none of these for you, which is an argument for knowing what is under the hood.</p>
+<p><b>Location is becoming a learned feature.</b> Geo-embedding models represent coordinates as context-aware vectors instead of raw lat/long. They drop into ordinary classification and regression, so they are a cheap, durable skill (Phase 6).</p>
+<p class="source-list">Sources: <a href="https://arxiv.org/html/2510.22964v1" rel="noopener" target="_blank">Survey of Multimodal Geospatial Foundation Models (arXiv 2510.22964)</a> · <a href="https://www.esri.com/about/newsroom/arcnews/geoai-in-the-age-of-foundation-models" rel="noopener" target="_blank">Esri ArcNews, GeoAI in the Age of Foundation Models</a> · <a href="https://dl.acm.org/doi/10.1145/3589132.3625616" rel="noopener" target="_blank">Geo-Foundation Models: Reality, Gaps and Opportunities (ACM SIGSPATIAL)</a></p>
+</div>
+<div class="pos-card wide">
+<h3>Engineering in the AI age</h3>
+<p><b>Routine build work is being handed to agents.</b> One 2026 prediction piece (Datafold, so one informed view and not settled fact) expects agents to take over most routine code writing, debugging and migration work. The skills it expects to grow: context and metadata that agents can use, safe and governed agent access to data, complex SQL written correctly, and working with stakeholders.</p>
+<p><b>Agent-facing interfaces are already shipping in geospatial.</b> A FOSS4G:UK 2026 talk describes a team that moved from a custom chatbot to an MCP server over PostGIS, deployed on Azure Functions, so any AI agent can query their geospatial data safely. That is close to the stack in this roadmap, and Phase 4 has you build the same pattern.</p>
+<p><b>The database vendor is formalising it.</b> Microsoft's DP-800 (SQL AI Developer Associate) covers embeddings, vector and hybrid search and RAG next to T-SQL tuning, security and CI/CD. A training provider's summary puts roughly a quarter to a third of the exam on the AI part. Confirm the weights in Microsoft's own study guide.</p>
+<p><b>Measure, do not trust the feeling.</b> A 2025 randomized trial by METR (16 experienced open-source developers, 246 issues) found tasks took 19% longer with AI allowed, while the developers believed it had made them 20% faster. The tools have improved since and the sample is small, so read it as a reason to keep your own timing log. The figures come from a secondary write-up, so check the original paper before quoting them.</p>
+<p class="source-list">Sources: <a href="https://datafold.com/blog/data-engineering-in-2026-predictions" rel="noopener" target="_blank">Datafold, Data Engineering in 2026 predictions</a> · <a href="https://talks.osgeo.org/foss4g-uk-2026/talk/U8CPK7/" rel="noopener" target="_blank">FOSS4G:UK 2026, How to give AI access to your PostGIS server</a> · <a href="https://www.cloudthat.com/resources/blog/dp-800-certification-developing-ai-enabled-database-solutions" rel="noopener" target="_blank">CloudThat, DP-800 overview</a> · <a href="https://letsdatascience.com/blog/developers-thought-ai-made-them-faster-the-data-said-otherwise" rel="noopener" target="_blank">LetsDataScience, summary of the METR trial</a></p>
+</div>
+</div>
+</section>
+<section id="ai">
+<div class="section-head">
+<span class="tag">Working with AI</span>
+<h2>Four rules for the AI age</h2>
+<p>AI is a thread through all six phases, not a topic saved for the end. Each phase has a teal AI block with its own checklist. These four rules govern all of them.</p>
+</div>
+<div class="rules">
+<div class="rule">
+<span class="rn">Rule 1</span>
+<h3>You own the design and the tests</h3>
+<p>Write the spec, the data contract and the failing test yourself, then let an agent draft the code. If you cannot explain a diff, do not merge it.</p>
+</div>
+<div class="rule">
+<span class="rn">Rule 2</span>
+<h3>Measure, do not feel</h3>
+<p>Time a task with and without AI and count the defects. Keep the log. Your own numbers beat any headline, including the ones above.</p>
+</div>
+<div class="rule">
+<span class="rn">Rule 3</span>
+<h3>Learn it first, then speed it up</h3>
+<p>Derive the CRS transformation by hand before asking a tool. Use AI as a tutor that quizzes you, not as a way to skip the lesson. The fundamentals are what let you judge its output.</p>
+</div>
+<div class="rule">
+<span class="rn">Rule 4</span>
+<h3>Design for swapping models</h3>
+<p>Put every model call behind a small interface so you can change vendor or size, or run an open-weight model locally for sensitive data. Models will change several times during this roadmap.</p>
+</div>
+</div>
+<div class="pos-card hygiene">
+<h3>AI hygiene at Spatial Eye</h3>
+<p>A working summary of your employer's AI policy (v2.2). The full text on the IT/Asset Management SharePoint site is the authority, so re-read it before you start building.</p>
+<ul>
+<li><b>Prototype with public or synthetic data only.</b> Customer network data, exports and databases stay out of AI tools unless a written customer agreement exists.</li>
+<li><b>Clean logs, stack traces and configs first.</b> Replace host names, IP addresses, user names, customer names and credentials with placeholders.</li>
+<li><b>Never paste secrets.</b> No passwords, API keys, tokens or connection strings with credentials, in any tool.</li>
+<li><b>You verify the output.</b> Code, figures and contract text are yours to check before anyone relies on them.</li>
+<li><b>Pick the right tool.</b> Claude is for software development and technical problem-solving. Mail, documents, meetings and Teams content go to Microsoft 365 Copilot.</li>
+</ul>
+</div>
+</section>
+<section id="market">
+<div class="section-head">
+<span class="tag">What employers ask for</span>
+<h2>Market skills, and where the plan covers them</h2>
+<p>These are the skills that came up in 8 public postings: Esri, MarlinDT, Pauwels, Climate KIC, Eneco, Fugro, Avineon Tensing and Van Oord. It is a small sample, so read it as a trend. The last column says where the 6-month plan covers each skill.</p>
+</div>
+<div class="pos-card">
+<div class="cm-wrap"><table class="cm"><thead><tr><th>Skill</th><th>In postings (of 8)</th><th>Before this update</th><th>Covered in</th></tr></thead><tbody><tr><td>SQL and spatial databases (PostGIS, geodatabases)</td><td>6</td><td>Covered</td><td>Month 1 and every month after</td></tr><tr><td>ETL, pipelines and orchestration (Airflow, FME)</td><td>6</td><td>Covered; FME partial</td><td>Month 2, with an FME rebuild and ADR</td></tr><tr><td>ArcGIS (Enterprise, Pro, Utility Network)</td><td>6 mention, 4 require</td><td>Gap</td><td>Month 4, concepts and a mapping document. Light touch.</td></tr><tr><td>Python</td><td>5</td><td>Covered</td><td>Months 1 to 6</td></tr><tr><td>Cloud, Azure first</td><td>5</td><td>Covered</td><td>Month 3, plus Azure DevOps</td></tr><tr><td>Consulting, requirements, solution design, presenting</td><td>5</td><td>Partial</td><td>Months 1 and 6: UML and C4, pre-sales pack, design discussion</td></tr><tr><td>Git, CI/CD, DevOps, Docker, REST and OGC APIs</td><td>3 to 4</td><td>Covered</td><td>Months 1, 3 and 5</td></tr><tr><td>Utilities, energy and infrastructure domain</td><td>4</td><td>Covered, your edge</td><td>Month 4 (Grid Twin) and your day job</td></tr><tr><td>Agile or Scrum</td><td>3</td><td>Gap</td><td>Month 1, a sprint board across all six months</td></tr><tr><td>FME</td><td>3</td><td>Partial</td><td>Month 2</td></tr><tr><td>Data platform: Databricks, Delta, catalog, lineage</td><td>3</td><td>Partial</td><td>Months 3 and 4</td></tr><tr><td>AI and machine learning, streaming and real time</td><td>2</td><td>AI covered; streaming gap</td><td>Months 2, 4, 5 and 6 (AI); month 4 (streaming)</td></tr></tbody></table></div>
+</div>
+<div class="pos-grid" style="margin-top:16px">
+<div class="pos-card"><h3>Not chasing now</h3><p>Not chasing now: BIM (one posting, 5+ years asked), Snowflake (Databricks covers the idea), and a deep Esri track. Several postings also ask for fluent Dutch, and I do not know your level.</p></div>
+<div class="pos-card"><h3>Check these yourself</h3><p>Six of the eight links you sent did not open for me, so I read seven other public postings and your Esri page. Postings change, so read the originals before you apply.</p><p class="source-list">Sources: <a href="https://www.esri.com/careers/5241341007?clickid=b996fc22b17&amp;showSignInPopup=true&amp;title=senior-gis-solution-engineer-aec-and-infrastructure&amp;gh_jid=5241341007">Esri Sr GIS Solution Engineer</a> · <a href="https://talents.vaia.com/companies/merkator/gis-functional-analyst-marlindt-113531480/">MarlinDT GIS Functional Analyst</a> · <a href="https://www.pauwelsconsulting.com/nl-be/job/13e12da6-26d2-11f1-8237-31c07df4c472/senior-gis-fme-specialist-infrastructure-solutions">Pauwels Senior GIS and FME Specialist</a> · <a href="https://www.wearedevelopers.com/en/jobs/ext/6598720/geospatial-data-architect-earth-observation-climate-services">Climate KIC Geospatial Data Architect</a> · <a href="https://www.wearedevelopers.com/en/jobs/ext/5520681/geo-data-engineer">Eneco (Geo) Data Engineer</a> · <a href="https://www.fugro.com/careers/jobs/R0030793-medior-data-engineer-databricks-%26-lakehouse-platform-cloud">Fugro Medior Data Engineer</a> · <a href="https://www.consultancy.nl/vacatures/176071/avineon-tensing/senior-gis-specialist">Avineon Tensing Senior GIS Specialist</a> · <a href="https://careers.vanoord.com/vacancies/gis-developer-1597">Van Oord GIS developer</a>.</p></div>
+</div>
+</section>
+<section id="sixmonths">
+<div class="section-head">
+<span class="tag">The plan</span>
+<h2>Six months, one month at a time</h2>
+<p>One build a month, in the same order as the 12-month roadmap, each cut down to its core. Every month ties a build to market skills from real job postings, one AI block, an architect lens, a planning lens, one deep-work target and one career or money step. If you fall behind, cut the items marked "cut first". Never add hours.</p>
+</div>
+<p class="legacy-note"><b>Hours.</b> Ten to fifteen hours a week for 24 weeks is about 240 to 360 hours, plus two buffer weeks. That is less than half of the 12-month plan, so each month ships the core of one build. The stretch items move to months 7 to 12.</p>
+<div class="overview-bar">
+<div class="top-row">
+<span class="label">6-month progress</span>
+<span class="pct" id="overall-pct">0%</span>
+</div>
+<div class="track"><div class="track-fill" id="overall-fill"></div></div>
+<div class="wp-strip"><a href="#m1"><span class="wp-n">M1 · wk 1-4</span>Foundations</a><a href="#m2"><span class="wp-n">M2 · wk 5-8</span>Pipelines</a><a href="#m3"><span class="wp-n">M3 · wk 9-12</span>Azure</a><a href="#m4"><span class="wp-n">M4 · wk 13-16</span>Platform</a><a href="#m5"><span class="wp-n">M5 · wk 17-20</span>Products</a><a href="#m6"><span class="wp-n">M6 · wk 21-26</span>Launch</a></div>
+</div>
+<div class="route"><div class="month" id="m1">
+<div class="wp-marker">M1</div>
+<div class="phase-card">
+<div class="ph-head"><h3>Foundations and your first ship</h3><span class="ph-time mono">wk 1-4 · about 40 to 60 h</span></div>
+<p class="stage-line">Stage 1 · Engineer · Build 1: Send Window</p>
+<div class="ship"><b>You ship · Build 1</b>Send Window core: a Typer CLI that ranks climbing spots by weather and distance, stored in PostGIS (EPSG:28992) with a GiST index, tests, Docker and CI. Public data only.</div>
+<p class="objective">Prove you can build and run a small spatial tool properly: typed, tested, containerised, with the maths understood.</p>
+<div class="wk-block"><details class="wk" open=""><summary>Week by week, wk 1 to 4</summary><table class="wk-table"><tbody><tr><td>Wk 1</td><td>Set up, spec first</td><td>Set up the repo with uv, ruff, mypy and pytest. Write the spec and the failing tests for ranking. Create the Scrum board and the first ADR. Choose your two protected deep-work slots.</td></tr><tr><td>Wk 2</td><td>CRS by hand</td><td>Deep-work block: derive RD New to WGS84 on paper, then code it and compare with pyproj. Design the PostGIS schema in EPSG:28992. Do the buffer error exercise.</td></tr><tr><td>Wk 3</td><td>Indexes and containers</td><td>Load 1M rows, run EXPLAIN ANALYZE with and without GiST and KNN, and write the index notes. Add database tests, Docker and CI.</td></tr><tr><td>Wk 4</td><td>Weather, docs, ship</td><td>Add the weather call behind an injected function. Draw the C4 and sequence diagrams, write the CAP note, record the demo and publish the small portfolio site. Run the exit test.</td></tr></tbody></table></details></div>
+<p class="sub">Skills this month demands</p>
+<div class="stack-row"><span class="chip">Python 3.11 + uv</span><span class="chip">Typer</span><span class="chip">pytest</span><span class="chip">PostGIS + GiST</span><span class="chip">EXPLAIN ANALYZE</span><span class="chip">CRS maths (RD New)</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span><span class="chip">ADRs</span><span class="chip">UML + C4</span></div>
+<p class="sub">Market skills you can claim by the end</p>
+<div class="stack-row"><span class="chip mkt">Python</span><span class="chip mkt">SQL and PostGIS</span><span class="chip mkt">Git, CI and Docker</span><span class="chip mkt">Agile basics</span><span class="chip mkt">Diagrams (UML, C4)</span></div>
+<div class="deliv"><p class="sub">Deliverables for this month</p><ul class="checklist"><li><input class="track-box" id="m1d-1" type="checkbox"/><label for="m1d-1">Repo runs from a clean clone with one command, and CI is green</label></li><li><input class="track-box" id="m1d-2" type="checkbox"/><label for="m1d-2">Tests for the CRS conversion and the ranking logic, including a database test</label></li><li><input class="track-box" id="m1d-3" type="checkbox"/><label for="m1d-3">RD New to WGS84 derived by hand, then checked against pyproj</label></li><li><input class="track-box" id="m1d-4" type="checkbox"/><label for="m1d-4">Index notes: EXPLAIN ANALYZE before and after on a 1M-row table, in your own words</label></li><li><input class="track-box" id="m1d-5" type="checkbox"/><label for="m1d-5">Two ADRs: storage CRS and index choice</label></li><li><input class="track-box" id="m1d-6" type="checkbox"/><label for="m1d-6">A C4 context and component diagram and one UML sequence diagram</label></li><li><input class="track-box" id="m1d-7" type="checkbox"/><label for="m1d-7">A Scrum board (GitHub Projects) with a backlog for months 1 to 6</label></li><li><input class="track-box" id="m1d-8" type="checkbox"/><label for="m1d-8">A one-page CAP note in your own words</label></li><li><input class="track-box" id="m1d-9" type="checkbox"/><label for="m1d-9">A 60-second demo recorded</label></li><li><input class="track-box" id="m1d-10" type="checkbox"/><label for="m1d-10">A small portfolio site live with the Send Window page, with CV details trimmed</label></li></ul></div>
+<div class="ai-block"><span class="ai-title">AI in your workflow · A1 · Pair programming with discipline</span><p>Learn to work with a coding agent without handing over your judgement.</p><ul class="checklist"><li><input class="track-box" id="m1a-1" type="checkbox"/><label for="m1a-1">Write the spec and the failing tests yourself, let an agent implement, and review every diff</label></li><li><input class="track-box" id="m1a-2" type="checkbox"/><label for="m1a-2">Run one small task with and without AI, and log the time and the defects</label></li><li><input class="track-box" id="m1a-3" type="checkbox"/><label for="m1a-3">Have an AI quiz you on CRS and indexes before you rely on it</label></li><li><input class="track-box" id="m1a-4" type="checkbox"/><label for="m1a-4">Add a CLAUDE.md or AGENTS.md covering conventions, CRS rules and how to run the tests</label></li></ul></div>
+<div class="gap-lens"><b>Market gap-fills inside this month</b><ul class="checklist"><li><input class="track-box" id="mg1-1" type="checkbox"/><label for="mg1-1">Scrum board and UML or C4 diagrams (3 h)</label></li><li><input class="track-box" id="mg1-2" type="checkbox"/><label for="mg1-2">Small portfolio site (4 h)</label></li></ul></div>
+<div class="arch-lens"><b>Architect lens</b>Write the decision down: first ADRs, context and component diagrams, and the habit of naming the trade-off.</div>
+<div class="plan-lens"><b>Planning lens</b>Map accuracy is a planning issue. A wrong CRS changes areas, distances and per-person numbers, and then the decision.<ul class="checklist"><li><input class="track-box" id="mp1-1" type="checkbox"/><label for="mp1-1">Make a 300 m buffer in WGS84 degrees and another in RD New (EPSG:28992) for a Dutch address. Write down the area and distance error.</label></li></ul></div>
+<div class="dw-lens"><b>Deep-work target</b>Derive the RD New to WGS84 conversion on paper and code it yourself (p1-8). Then explain why your index beats the alternatives on the 1M-row table.</div>
+<div class="course-lens"><b>Courses that feed this month</b><ul class="checklist"><li><input class="track-box" id="mc1-1" type="checkbox"/><label for="mc1-1">Python Foundation: only as a diagnostic. If you can do its geocoding assignment unaided, skip it.</label></li><li><input class="track-box" id="mc1-2" type="checkbox"/><label for="mc1-2">Portfolio website workshop: the small version, once Send Window ships. Do not paste home address, date of birth or ID numbers into an AI tool.</label></li></ul></div>
+<div class="money-lens"><b>Career and money step</b><ul class="checklist"><li><input class="track-box" id="mm1-1" type="checkbox"/><label for="mm1-1">Read your employment contract on side work and intellectual property, and note the answer.</label></li><li><input class="track-box" id="mm1-2" type="checkbox"/><label for="mm1-2">Book a first call with an accountant about self-employment (ZZP) basics.</label></li><li><input class="track-box" id="mm1-3" type="checkbox"/><label for="mm1-3">Write down your monthly spending number and set an automatic monthly saving.</label></li></ul></div>
+<div class="exit"><b>Exit test, end of month 1</b>From a clean clone, run the CLI and the tests with CI green. Then, without notes, derive the CRS error and explain why a GiST index beats a sequential scan for your query.<label class="pass"><input class="track-box" id="mx1" type="checkbox"/>I passed this without notes</label></div>
+<div class="cut-first"><b>Cut first if you fall behind</b>Weather retries, the length of the CAP note and the portfolio site polish. Never cut the CRS derivation or the index notes.</div>
+<div class="proof-line"><b>Proof you can show</b>Send Window repo, index notes, two ADRs, a 60-second demo.</div>
+</div>
+</div><div class="month" id="m2">
+<div class="wp-marker">M2</div>
+<div class="phase-card">
+<div class="ph-head"><h3>Pipelines and data quality</h3><span class="ph-time mono">wk 5-8 · about 40 to 60 h</span></div>
+<p class="stage-line">Stage 1 · Engineer · Build 2: Green Reach</p>
+<div class="ship"><b>You ship · Build 2</b>Green Reach core: PDOK, CBS and BAG ingestion, validated, modelled in dbt and orchestrated by Airflow, with a weekly briefing in which every number comes from SQL.</div>
+<p class="objective">Move from "I ran a script" to "I run a pipeline someone else can trust": scheduled, tested and alerting when it breaks.</p>
+<div class="wk-block"><details class="wk" open=""><summary>Week by week, wk 5 to 8</summary><table class="wk-table"><tbody><tr><td>Wk 5</td><td>Sources and ingestion</td><td>Write the source register. Ingest PDOK, CBS and BAG data with schema validation and contracts. Write the planning question for the memo.</td></tr><tr><td>Wk 6</td><td>Modelling and tests</td><td>Build the dbt models, tests and docs. Add quality checks with Pandera or Great Expectations. Deep-work block: write the validation rules and golden-set questions on paper first.</td></tr><tr><td>Wk 7</td><td>Orchestration and CI</td><td>Build the Airflow DAG with retries, alerting and an incremental load. CI runs lint, tests and dbt. Run the failure drill.</td></tr><tr><td>Wk 8</td><td>FME, AI briefing, memo</td><td>Rebuild the ingestion in FME and write the ADR. Add the AI weekly briefing and score the golden set. Write the one-page planning memo. Run the exit test.</td></tr></tbody></table></details></div>
+<p class="sub">Skills this month demands</p>
+<div class="stack-row"><span class="chip">Airflow</span><span class="chip">dbt</span><span class="chip">Pandera / Great Expectations</span><span class="chip">PDOK, CBS, BAG</span><span class="chip">Incremental loads</span><span class="chip">Data contracts</span><span class="chip">FME</span><span class="chip">GitHub Actions</span><span class="chip">LLM structured output</span></div>
+<p class="sub">Market skills you can claim by the end</p>
+<div class="stack-row"><span class="chip mkt">ETL, pipelines, orchestration</span><span class="chip mkt">FME</span><span class="chip mkt">Data quality and contracts</span><span class="chip mkt">SQL</span></div>
+<div class="deliv"><p class="sub">Deliverables for this month</p><ul class="checklist"><li><input class="track-box" id="m2d-1" type="checkbox"/><label for="m2d-1">Source register with licences and update frequency</label></li><li><input class="track-box" id="m2d-2" type="checkbox"/><label for="m2d-2">Ingestion for three public sources with schema validation</label></li><li><input class="track-box" id="m2d-3" type="checkbox"/><label for="m2d-3">dbt models with tests and docs</label></li><li><input class="track-box" id="m2d-4" type="checkbox"/><label for="m2d-4">Airflow DAG with retries, failure alerting and an incremental load</label></li><li><input class="track-box" id="m2d-5" type="checkbox"/><label for="m2d-5">CI that lints, tests and runs dbt on every push</label></li><li><input class="track-box" id="m2d-6" type="checkbox"/><label for="m2d-6">The same ingestion rebuilt in FME, and an ADR comparing FME with code (cost, speed, upkeep, who can run it)</label></li><li><input class="track-box" id="m2d-7" type="checkbox"/><label for="m2d-7">A golden set of 30 questions for the AI briefing, with a score</label></li><li><input class="track-box" id="m2d-8" type="checkbox"/><label for="m2d-8">A one-page planning memo: green access by neighbourhood, walking-network area versus straight-line buffer</label></li><li><input class="track-box" id="m2d-9" type="checkbox"/><label for="m2d-9">A data lineage diagram and an ADR on orchestration</label></li></ul></div>
+<div class="ai-block"><span class="ai-title">AI in your workflow · A2 · LLMs inside pipelines</span><p>Use a model as one step in a pipeline, and prove it works before you trust it.</p><ul class="checklist"><li><input class="track-box" id="m2a-1" type="checkbox"/><label for="m2a-1">Extract structured fields from messy text with a JSON schema, validation and retries</label></li><li><input class="track-box" id="m2a-2" type="checkbox"/><label for="m2a-2">Build a golden set of 30 labelled cases and score it automatically on every change</label></li><li><input class="track-box" id="m2a-3" type="checkbox"/><label for="m2a-3">Let an LLM draft dbt descriptions and test ideas, then edit them by hand</label></li><li><input class="track-box" id="m2a-4" type="checkbox"/><label for="m2a-4">Generate a weekly briefing where every number comes from SQL and the model only writes the sentences</label></li></ul></div>
+<div class="gap-lens"><b>Market gap-fills inside this month</b><ul class="checklist"><li><input class="track-box" id="mg2-1" type="checkbox"/><label for="mg2-1">Rebuild the ingestion in FME with an ADR (8 h)</label></li></ul></div>
+<div class="arch-lens"><b>Architect lens</b>Quality attributes in a pipeline: reliability, freshness, data contracts and cost, and what you trade for each.</div>
+<div class="plan-lens"><b>Planning lens</b>Ask the planning question first: does every neighbourhood have fair access to green space, and what would change that? Straight-line buffers overstate access.<ul class="checklist"><li><input class="track-box" id="mp2-1" type="checkbox"/><label for="mp2-1">Compare a 300 m straight-line buffer with a 300 m walking-network area for the same neighbourhoods. Report who loses access.</label></li><li><input class="track-box" id="mp2-2" type="checkbox"/><label for="mp2-2">Stretch: test whether low access clusters in space with Moran's I, and write what it does and does not tell a planner.</label></li></ul></div>
+<div class="dw-lens"><b>Deep-work target</b>Write the validation rules and the golden-set questions for Green Reach on paper before you code a single check.</div>
+<div class="course-lens"><b>Courses that feed this month</b><ul class="checklist"><li><input class="track-box" id="mc2-1" type="checkbox"/><label for="mc2-1">Agentic Coding for Geospatial, modules 1 and 2, only after your by-hand items are done. Skip the assignment for now.</label></li><li><input class="track-box" id="mc2-2" type="checkbox"/><label for="mc2-2">QGIS Expressions: optional, as a reference for the planning memo.</label></li></ul></div>
+<div class="money-lens"><b>Career and money step</b><ul class="checklist"><li><input class="track-box" id="mm2-1" type="checkbox"/><label for="mm2-1">Write a one-page positioning statement: who you help, with which problem, using which strengths.</label></li><li><input class="track-box" id="mm2-2" type="checkbox"/><label for="mm2-2">List 20 target clients and the roles that buy architecture, from public information.</label></li><li><input class="track-box" id="mm2-3" type="checkbox"/><label for="mm2-3">Check that your monthly saving ran, and note your spending number again.</label></li></ul></div>
+<div class="exit"><b>Exit test, end of month 2</b>Break the pipeline on purpose (bad schema, late file, duplicate load) and show that the tests catch it, the alert fires and a rerun is safe. Explain the FME versus code trade-off in two minutes.<label class="pass"><input class="track-box" id="mx2" type="checkbox"/>I passed this without notes</label></div>
+<div class="cut-first"><b>Cut first if you fall behind</b>Moran's I, the second FME source and the dbt docs polish. Never cut the quality checks or the failure drill.</div>
+<div class="proof-line"><b>Proof you can show</b>Green Reach repo, dbt docs, DAG screenshot, FME ADR, planning memo, golden-set score.</div>
+</div>
+</div><div class="month" id="m3">
+<div class="wp-marker">M3</div>
+<div class="phase-card">
+<div class="ph-head"><h3>Azure and Earth observation</h3><span class="ph-time mono">wk 9-12 · about 40 to 60 h</span></div>
+<p class="stage-line">Stage 1 · Engineer · Build 3: Field Watch</p>
+<div class="ship"><b>You ship · Build 3</b>Field Watch core on Azure: scheduled Sentinel-2 NDVI time series for field boundaries near Tirupati (public data), stored in ADLS Gen2, with an anomaly flag and a short English advisory whose numbers come from SQL. A learning build, not agronomic advice.</div>
+<p class="objective">Put a pipeline into a cloud you can defend: identity, storage, scheduling and cost, with satellite data at the centre.</p>
+<div class="wk-block"><details class="wk" open=""><summary>Week by week, wk 9 to 12</summary><table class="wk-table"><tbody><tr><td>Wk 9</td><td>Reference design and IaC</td><td>Deep-work block: draw the Azure reference design on paper. Then provision storage, identity and Key Vault with code. Choose the fields and set up the STAC query.</td></tr><tr><td>Wk 10</td><td>Satellite ingestion</td><td>Ingest Sentinel-2 through STAC from Planetary Computer, mask clouds, compute NDVI per field and store results in ADLS and PostGIS.</td></tr><tr><td>Wk 11</td><td>Scheduling and scale</td><td>Schedule runs with Data Factory or Azure Functions. Add the PySpark or Dask step and time it. Build the Azure DevOps pipeline beside GitHub Actions.</td></tr><tr><td>Wk 12</td><td>Anomalies, advisory, cost</td><td>Add the anomaly flag, the SQL-grounded advisory with its 20-case check, the cost note and the budget alert. Draw the deployment diagram. Run the exit test.</td></tr></tbody></table></details></div>
+<p class="sub">Skills this month demands</p>
+<div class="stack-row"><span class="chip">ADLS Gen2</span><span class="chip">Data Factory or Azure Functions</span><span class="chip">Key Vault + managed identity</span><span class="chip">Databricks (PySpark) basics</span><span class="chip">Terraform / Bicep</span><span class="chip">STAC + Planetary Computer</span><span class="chip">xarray</span><span class="chip">NDVI + cloud masking</span><span class="chip">Azure DevOps</span></div>
+<p class="sub">Market skills you can claim by the end</p>
+<div class="stack-row"><span class="chip mkt">Cloud (Azure)</span><span class="chip mkt">Earth observation formats (COG, STAC)</span><span class="chip mkt">Infrastructure as code</span><span class="chip mkt">Azure DevOps</span><span class="chip mkt">Data platform basics</span></div>
+<div class="deliv"><p class="sub">Deliverables for this month</p><ul class="checklist"><li><input class="track-box" id="m3d-1" type="checkbox"/><label for="m3d-1">An Azure reference design drawn before you open the portal (identity, storage, networking, cost)</label></li><li><input class="track-box" id="m3d-2" type="checkbox"/><label for="m3d-2">Infrastructure as code for storage, identity and the scheduler (Terraform or Bicep)</label></li><li><input class="track-box" id="m3d-3" type="checkbox"/><label for="m3d-3">Sentinel-2 ingestion through STAC with cloud masking</label></li><li><input class="track-box" id="m3d-4" type="checkbox"/><label for="m3d-4">An NDVI time series for at least 10 field boundaries, with an anomaly flag against each field's own history</label></li><li><input class="track-box" id="m3d-5" type="checkbox"/><label for="m3d-5">A PySpark or Dask step for the heavy raster work, with a timing comparison</label></li><li><input class="track-box" id="m3d-6" type="checkbox"/><label for="m3d-6">The same CI pipeline in Azure DevOps and in GitHub Actions, with an ADR on which to use for whom</label></li><li><input class="track-box" id="m3d-7" type="checkbox"/><label for="m3d-7">A cost note: what one run costs, and a budget alert</label></li><li><input class="track-box" id="m3d-8" type="checkbox"/><label for="m3d-8">A short advisory text with every number taken from SQL, checked on 20 cases</label></li><li><input class="track-box" id="m3d-9" type="checkbox"/><label for="m3d-9">A deployment diagram and ADRs on storage layout and scheduler choice</label></li></ul></div>
+<div class="ai-block"><span class="ai-title">AI in your workflow · A3 · AI on Azure</span><p>Add a model to a cloud workload and keep cost, safety and swapping in your own hands.</p><ul class="checklist"><li><input class="track-box" id="m3a-1" type="checkbox"/><label for="m3a-1">Call Azure OpenAI through a provider-neutral wrapper and log cost and latency</label></li><li><input class="track-box" id="m3a-2" type="checkbox"/><label for="m3a-2">Use structured outputs and make the model refuse to answer outside the data</label></li><li><input class="track-box" id="m3a-3" type="checkbox"/><label for="m3a-3">Try pgvector similarity search on field notes, as groundwork for Plan Reader</label></li><li><input class="track-box" id="m3a-4" type="checkbox"/><label for="m3a-4">Use the DP-800 exam outline as a checklist of SQL and AI topics to learn</label></li></ul></div>
+<div class="gap-lens"><b>Market gap-fills inside this month</b><ul class="checklist"><li><input class="track-box" id="mg3-1" type="checkbox"/><label for="mg3-1">Azure DevOps copy of the CI pipeline (4 h)</label></li></ul></div>
+<div class="arch-lens"><b>Architect lens</b>Cloud reference design: identity, storage, networking and cost, and when local, serverless or managed processing is justified.</div>
+<div class="plan-lens"><b>Planning lens</b>Land-use change is the planner's raw material. Agriculture and urban edges both show in satellite time series, and every index is a proxy with an error.<ul class="checklist"><li><input class="track-box" id="mp3-1" type="checkbox"/><label for="mp3-1">Detect land-cover change between two years near Tirupati. Write one paragraph on what the result cannot tell you (cloud, season, resolution).</label></li></ul></div>
+<div class="dw-lens"><b>Deep-work target</b>Draw the Azure reference design for Field Watch, with identity, storage and cost, before you open the portal.</div>
+<div class="course-lens"><b>Courses that feed this month</b><ul class="checklist"><li><input class="track-box" id="mc3-1" type="checkbox"/><label for="mc3-1">Cloud Native Remote Sensing, modules 1 to 3 and the NDVI guided project. Build on Planetary Computer and Azure, not Colab.</label></li></ul></div>
+<div class="money-lens"><b>Career and money step</b><ul class="checklist"><li><input class="track-box" id="mm3-1" type="checkbox"/><label for="mm3-1">Decide whether to sit DP-800 now. Check the live Microsoft page and price first. DP-203 is retired, so do not plan around it.</label></li><li><input class="track-box" id="mm3-2" type="checkbox"/><label for="mm3-2">Ask for a development and pay conversation at your employer, with your build log as evidence.</label></li><li><input class="track-box" id="mm3-3" type="checkbox"/><label for="mm3-3">Talk to two roles that interest you to learn what they ask, without leaving your job.</label></li></ul></div>
+<div class="exit"><b>Exit test, end of month 3</b>Tear down and rebuild the whole environment from code in under an hour. Explain the identity model, the cost of one run and why the scheduler fits.<label class="pass"><input class="track-box" id="mx3" type="checkbox"/>I passed this without notes</label></div>
+<div class="cut-first"><b>Cut first if you fall behind</b>The Spark comparison, the advisory check and the second ADR. Never cut the reference design, the infrastructure as code or the cost note.</div>
+<div class="proof-line"><b>Proof you can show</b>Field Watch repo, reference design, infrastructure as code, cost note, NDVI chart, Azure DevOps versus GitHub ADR.</div>
+</div>
+</div><div class="month" id="m4">
+<div class="wp-marker">M4</div>
+<div class="phase-card">
+<div class="ph-head"><h3>Platform, big geodata and Utility Network thinking</h3><span class="ph-time mono">wk 13-16 · about 40 to 60 h</span></div>
+<p class="stage-line">Stage 2 · Engineer-architect · Build 4: Grid Twin</p>
+<div class="ship"><b>You ship · Build 4</b>Grid Twin core: a synthetic or public power network in PostGIS, landed in GeoParquet and Delta layers (bronze, silver, gold) with catalog and lineage notes, a small streaming feed of synthetic meter readings, and a read-only MCP server over the database that you attack yourself.</div>
+<p class="objective">Design a platform from requirements, and connect it to the enterprise tools clients run: lakehouse layers, streaming data and an Esri mapping.</p>
+<div class="wk-block"><details class="wk" open=""><summary>Week by week, wk 13 to 16</summary><table class="wk-table"><tbody><tr><td>Wk 13</td><td>Requirements and decisions</td><td>Deep-work block: write the requirements and fill in the storage decision matrix before you build. Generate the synthetic network.</td></tr><tr><td>Wk 14</td><td>Layers and governance</td><td>Build the bronze, silver and gold layers with contracts, a catalog and lineage notes.</td></tr><tr><td>Wk 15</td><td>Streaming and Utility Network</td><td>Run the streaming exercise. Write the Utility Network mapping document for your network model.</td></tr><tr><td>Wk 16</td><td>MCP server and attack</td><td>Build the MCP server with the read-only role, row-level security and timeouts. Write the threat model, run the attacks and record the results. Capacity scenario if time allows. Run the exit test.</td></tr></tbody></table></details></div>
+<p class="sub">Skills this month demands</p>
+<div class="stack-row"><span class="chip">GeoParquet</span><span class="chip">Delta Lake + medallion</span><span class="chip">Databricks or DuckDB</span><span class="chip">Catalog + lineage</span><span class="chip">Event Hubs or Kafka basics</span><span class="chip">PostGIS network model</span><span class="chip">MCP server</span><span class="chip">Row-level security</span><span class="chip">Threat modelling</span><span class="chip">ArcGIS + Utility Network concepts</span></div>
+<p class="sub">Market skills you can claim by the end</p>
+<div class="stack-row"><span class="chip mkt">Data platform and lakehouse</span><span class="chip mkt">Streaming and real time</span><span class="chip mkt">ArcGIS Enterprise and Utility Network (concepts)</span><span class="chip mkt">Data architecture and governance</span><span class="chip mkt">Security basics</span></div>
+<div class="deliv"><p class="sub">Deliverables for this month</p><ul class="checklist"><li><input class="track-box" id="m4d-1" type="checkbox"/><label for="m4d-1">Requirements and quality attributes for the platform (scale, latency, availability, security, recovery)</label></li><li><input class="track-box" id="m4d-2" type="checkbox"/><label for="m4d-2">A storage decision matrix (PostGIS, GeoParquet, Delta) written before you build</label></li><li><input class="track-box" id="m4d-3" type="checkbox"/><label for="m4d-3">Bronze, silver and gold layers with data contracts between them</label></li><li><input class="track-box" id="m4d-4" type="checkbox"/><label for="m4d-4">Catalog and lineage notes: where each table comes from and who owns it</label></li><li><input class="track-box" id="m4d-5" type="checkbox"/><label for="m4d-5">A streaming exercise: synthetic meter readings through Event Hubs or Kafka into the silver layer</label></li><li><input class="track-box" id="m4d-6" type="checkbox"/><label for="m4d-6">A threat model for the MCP server, then a prompt-injection and over-permission test with results</label></li><li><input class="track-box" id="m4d-7" type="checkbox"/><label for="m4d-7">A read-only database role, row-level security and a statement timeout on the MCP path</label></li><li><input class="track-box" id="m4d-8" type="checkbox"/><label for="m4d-8">A Utility Network mapping document: how your synthetic network maps to Utility Network concepts (assets, associations, subnetworks, tracing), with the gaps listed</label></li><li><input class="track-box" id="m4d-9" type="checkbox"/><label for="m4d-9">Component and deployment diagrams and three ADRs</label></li><li><input class="track-box" id="m4d-10" type="checkbox"/><label for="m4d-10">A capacity scenario on synthetic data: what heat pumps and chargers do to the feeders</label></li></ul></div>
+<div class="ai-block"><span class="ai-title">AI in your workflow · A4 · MCP over your own data</span><p>Let a model query your database through a narrow, safe interface that you designed.</p><ul class="checklist"><li><input class="track-box" id="m4a-1" type="checkbox"/><label for="m4a-1">Build an MCP server that exposes a few safe, narrow tools over PostGIS</label></li><li><input class="track-box" id="m4a-2" type="checkbox"/><label for="m4a-2">Give it a read-only role, row-level security and timeouts</label></li><li><input class="track-box" id="m4a-3" type="checkbox"/><label for="m4a-3">Attack it with prompt injection and write down what leaked or failed</label></li><li><input class="track-box" id="m4a-4" type="checkbox"/><label for="m4a-4">Log every tool call so you can review what the model did</label></li></ul></div>
+<div class="gap-lens"><b>Market gap-fills inside this month</b><ul class="checklist"><li><input class="track-box" id="mg4-1" type="checkbox"/><label for="mg4-1">Streaming exercise (8 h)</label></li><li><input class="track-box" id="mg4-2" type="checkbox"/><label for="mg4-2">Utility Network mapping document (about 8 h)</label></li></ul></div>
+<div class="arch-lens"><b>Architect lens</b>Platform design from non-functional requirements: scale, latency, availability, security and recovery, with a threat model.</div>
+<div class="plan-lens"><b>Planning lens</b>Grid capacity is now a planning constraint. Where homes, heat pumps and chargers can go depends on network headroom.<ul class="checklist"><li><input class="track-box" id="mp4-1" type="checkbox"/><label for="mp4-1">On synthetic data, add heat pumps and chargers per neighbourhood in three scenarios. List which feeders go over capacity first.</label></li></ul></div>
+<div class="dw-lens"><b>Deep-work target</b>Fill in the storage decision matrix for Grid Twin and write its threat model before you build the lakehouse.</div>
+<div class="course-lens"><b>Courses that feed this month</b><ul class="checklist"><li><input class="track-box" id="mc4-1" type="checkbox"/><label for="mc4-1">Agentic Coding: agent skills and using MCP servers. You still build your own over PostGIS.</label></li><li><input class="track-box" id="mc4-2" type="checkbox"/><label for="mc4-2">Cloud Native Remote Sensing: DuckDB and zonal statistics, only if the build needs them.</label></li></ul></div>
+<div class="money-lens"><b>Career and money step</b><ul class="checklist"><li><input class="track-box" id="mm4-1" type="checkbox"/><label for="mm4-1">Publish your first case study (Send Window or Green Reach) on your portfolio site, with no client names or confidential data.</label></li><li><input class="track-box" id="mm4-2" type="checkbox"/><label for="mm4-2">Draft your first fixed-scope offer on one page, using the offer canvas.</label></li></ul></div>
+<div class="exit"><b>Exit test, end of month 4</b>Defend the design to a sceptical reviewer for 10 minutes: name the smallest architecture that works, the first thing that breaks at ten times the load, and what the MCP attack found.<label class="pass"><input class="track-box" id="mx4" type="checkbox"/>I passed this without notes</label></div>
+<div class="cut-first"><b>Cut first if you fall behind</b>The capacity scenario, vector tiles and Delta tuning. Never cut the threat model, the read-only role or the Utility Network mapping.</div>
+<div class="proof-line"><b>Proof you can show</b>Grid Twin repo, decision matrix, threat model and test results, Utility Network mapping document, lineage notes.</div>
+</div>
+</div><div class="month" id="m5">
+<div class="wp-marker">M5</div>
+<div class="phase-card">
+<div class="ph-head"><h3>Products, apps and AI you can trust</h3><span class="ph-time mono">wk 17-20 · about 40 to 60 h</span></div>
+<p class="stage-line">Stage 2 · Engineer-architect · Build 5: Plan Reader</p>
+<div class="ship"><b>You ship · Build 5</b>Plan Reader core: cited answers from public planning documents (Omgevingswet context), served by FastAPI with pgvector retrieval, a MapLibre front end in TypeScript, and a QGIS plugin that calls the same API. Public documents only.</div>
+<p class="objective">Put data and AI behind an API and a map that other people can use, and prove the AI answers correctly or says it does not know.</p>
+<div class="wk-block"><details class="wk" open=""><summary>Week by week, wk 17 to 20</summary><table class="wk-table"><tbody><tr><td>Wk 17</td><td>Brief, ingestion, retrieval</td><td>Write the problem brief and requirements. Deep-work block: list the prompt-injection and failure cases by hand. Ingest public plan documents with source metadata and build retrieval.</td></tr><tr><td>Wk 18</td><td>Answers and the test</td><td>Build cited answers, the 20-question test, scoring and fixes.</td></tr><tr><td>Wk 19</td><td>API and map</td><td>Build the FastAPI service with tests. Learn TypeScript basics and build the MapLibre front end.</td></tr><tr><td>Wk 20</td><td>Plugin, swap, risk</td><td>Build the QGIS plugin, run the model swap test, write the risk register and ADR, and do the option comparison. Run the exit test.</td></tr></tbody></table></details></div>
+<p class="sub">Skills this month demands</p>
+<div class="stack-row"><span class="chip">FastAPI</span><span class="chip">pgvector retrieval</span><span class="chip">RAG with citations</span><span class="chip">Evaluation sets</span><span class="chip">MapLibre</span><span class="chip">TypeScript basics</span><span class="chip">QGIS plugin (PyQGIS)</span><span class="chip">Tracing</span><span class="chip">Model swap test</span><span class="chip">Risk register</span></div>
+<p class="sub">Market skills you can claim by the end</p>
+<div class="stack-row"><span class="chip mkt">REST and OGC APIs</span><span class="chip mkt">JavaScript or TypeScript</span><span class="chip mkt">AI and RAG</span><span class="chip mkt">Solution design (risk register)</span><span class="chip mkt">Requirements</span></div>
+<div class="deliv"><p class="sub">Deliverables for this month</p><ul class="checklist"><li><input class="track-box" id="m5d-1" type="checkbox"/><label for="m5d-1">A problem brief and requirements: who asks what, and what a wrong answer costs</label></li><li><input class="track-box" id="m5d-2" type="checkbox"/><label for="m5d-2">Document ingestion with chunking that keeps the source, date and status of each plan</label></li><li><input class="track-box" id="m5d-3" type="checkbox"/><label for="m5d-3">Retrieval and answers with exact citations</label></li><li><input class="track-box" id="m5d-4" type="checkbox"/><label for="m5d-4">The 20-question planning test, run and scored on answer, citation and correct refusal</label></li><li><input class="track-box" id="m5d-5" type="checkbox"/><label for="m5d-5">A FastAPI service with typed models, tests and an OpenAPI description</label></li><li><input class="track-box" id="m5d-6" type="checkbox"/><label for="m5d-6">A MapLibre front end in TypeScript showing the plan areas and the cited answer</label></li><li><input class="track-box" id="m5d-7" type="checkbox"/><label for="m5d-7">A basic QGIS plugin that calls the API</label></li><li><input class="track-box" id="m5d-8" type="checkbox"/><label for="m5d-8">A model swap test: change the provider and compare scores and cost</label></li><li><input class="track-box" id="m5d-9" type="checkbox"/><label for="m5d-9">A risk register and an ADR on grounding and provider abstraction</label></li><li><input class="track-box" id="m5d-10" type="checkbox"/><label for="m5d-10">A two-option comparison for a public or made-up site on five criteria, showing the trade-offs</label></li></ul></div>
+<div class="ai-block"><span class="ai-title">AI in your workflow · A5 · Answers you can defend</span><p>Make the AI show its sources, admit what it cannot answer and survive a model change.</p><ul class="checklist"><li><input class="track-box" id="m5a-1" type="checkbox"/><label for="m5a-1">Ground every answer in retrieved text and refuse when nothing supports it</label></li><li><input class="track-box" id="m5a-2" type="checkbox"/><label for="m5a-2">Build the 20-question test before you tune any prompt</label></li><li><input class="track-box" id="m5a-3" type="checkbox"/><label for="m5a-3">Add tracing so you can see retrieval and answer for every call</label></li><li><input class="track-box" id="m5a-4" type="checkbox"/><label for="m5a-4">Swap the model and measure what changed</label></li></ul></div>
+<div class="gap-lens"><b>Market gap-fills inside this month</b><ul class="checklist"><li><input class="track-box" id="mg5-1" type="checkbox"/><label for="mg5-1">TypeScript basics for the MapLibre front end (10 h)</label></li></ul></div>
+<div class="arch-lens"><b>Architect lens</b>AI solution design: grounding, evaluation, a risk register and a provider abstraction, with the cost trade-offs written down.</div>
+<div class="plan-lens"><b>Planning lens</b>Plans are legal and political text. A planner needs the exact citation, the date and the status, and a tool that says when it does not know.<ul class="checklist"><li><input class="track-box" id="mp5-1" type="checkbox"/><label for="mp5-1">Compare two land-use options for a public or made-up site on five criteria. Show the trade-offs, not one score.</label></li><li><input class="track-box" id="mp5-2" type="checkbox"/><label for="mp5-2">Run the 20-question planning test below through Plan Reader and score it.</label></li></ul></div>
+<div class="dw-lens"><b>Deep-work target</b>List the prompt-injection and failure cases for Plan Reader by hand before you add any guardrail.</div>
+<div class="course-lens"><b>Courses that feed this month</b><ul class="checklist"><li><input class="track-box" id="mc5-1" type="checkbox"/><label for="mc5-1">Building Your First QGIS Plugin, for the Plan Reader plugin.</label></li><li><input class="track-box" id="mc5-2" type="checkbox"/><label for="mc5-2">Agentic Coding: QGIS multicriteria overlay and sensitivity analysis, for the option comparison (optional).</label></li></ul></div>
+<div class="money-lens"><b>Career and money step</b><ul class="checklist"><li><input class="track-box" id="mm5-1" type="checkbox"/><label for="mm5-1">Hold three conversations with people who buy this work (planners, utility data managers, consultants) and test your offer.</label></li><li><input class="track-box" id="mm5-2" type="checkbox"/><label for="mm5-2">Ask one person to review your case study and the planning memo.</label></li></ul></div>
+<div class="exit"><b>Exit test, end of month 5</b>Run the planning test live, show a correct refusal, swap the model and explain the change in score and cost.<label class="pass"><input class="track-box" id="mx5" type="checkbox"/>I passed this without notes</label></div>
+<div class="cut-first"><b>Cut first if you fall behind</b>The QGIS plugin polish, the second option comparison and front end styling. Never cut the 20-question test or the refusal cases.</div>
+<div class="proof-line"><b>Proof you can show</b>Plan Reader repo, evaluation report, risk register, demo, QGIS plugin.</div>
+</div>
+</div><div class="month" id="m6">
+<div class="wp-marker">M6</div>
+<div class="phase-card">
+<div class="ph-head"><h3>Geo-AI, solution architect and launch</h3><span class="ph-time mono">wk 21-26 · about 40 to 60 h, plus 2 buffer weeks</span></div>
+<p class="stage-line">Stage 3 · Solution architect · Build 6: Geo Copilot</p>
+<div class="ship"><b>You ship · Build 6</b>Geo Copilot core: a small agent that calls your Green Reach, Grid Twin and Plan Reader tools through typed interfaces, with an evaluation dashboard that reports what works and what fails. Then the launch pack: case studies, offers and an application pack.</div>
+<p class="objective">Join the pieces into one agent you can evaluate with evidence, then package your skills so a client or hiring manager can buy them.</p>
+<div class="wk-block"><details class="wk" open=""><summary>Week by week, wk 21 to 26</summary><table class="wk-table"><tbody><tr><td>Wk 21</td><td>Evaluation first</td><td>Deep-work block: write the evaluation protocol. Define the tools and typed interfaces over your three builds.</td></tr><tr><td>Wk 22</td><td>Agent and dashboard</td><td>Build the agent, tracing and the dashboard. Run the protocol and record the failures.</td></tr><tr><td>Wk 23</td><td>Case studies and pre-sales</td><td>Write two case studies. Build the pre-sales pack: discovery script, demo, estimate and statement of work.</td></tr><tr><td>Wk 24</td><td>Offers and applications</td><td>Test the offers in conversations. Prepare the application pack and score yourself. Run the exit test.</td></tr><tr><td>Wk 25</td><td>Buffer 1</td><td>Catch up on anything that slipped. Do not add new scope.</td></tr><tr><td>Wk 26</td><td>Buffer 2 and decision</td><td>Final review, update the portfolio site and decide the next step.</td></tr></tbody></table></details></div>
+<p class="sub">Skills this month demands</p>
+<div class="stack-row"><span class="chip">Agent tool design</span><span class="chip">Tracing + evaluation</span><span class="chip">Cost and latency budgets</span><span class="chip">Solution architecture documents</span><span class="chip">Estimating + statements of work</span><span class="chip">Pre-sales demo</span><span class="chip">Presenting</span></div>
+<p class="sub">Market skills you can claim by the end</p>
+<div class="stack-row"><span class="chip mkt">Consulting and solution design</span><span class="chip mkt">Presentation and pre-sales</span><span class="chip mkt">AI evaluation</span><span class="chip mkt">Architecture documents</span></div>
+<div class="deliv"><p class="sub">Deliverables for this month</p><ul class="checklist"><li><input class="track-box" id="m6d-1" type="checkbox"/><label for="m6d-1">An evaluation protocol written before you run the agent, including the "I do not know" cases</label></li><li><input class="track-box" id="m6d-2" type="checkbox"/><label for="m6d-2">An agent with tools over your three builds, with tracing</label></li><li><input class="track-box" id="m6d-3" type="checkbox"/><label for="m6d-3">An evaluation dashboard: accuracy, refusals, cost and latency, with the failures listed</label></li><li><input class="track-box" id="m6d-4" type="checkbox"/><label for="m6d-4">Two case studies (problem, decisions, evidence, limits) with no confidential data</label></li><li><input class="track-box" id="m6d-5" type="checkbox"/><label for="m6d-5">A pre-sales pack: discovery call script, 10-minute demo, estimate with stated assumptions, statement of work template</label></li><li><input class="track-box" id="m6d-6" type="checkbox"/><label for="m6d-6">Two or three one-page fixed-scope offers, tested in five conversations</label></li><li><input class="track-box" id="m6d-7" type="checkbox"/><label for="m6d-7">An application pack for solution engineer roles: CV tailored to one posting (home address, date of birth and ID numbers removed), demo script, and a gap list against that posting</label></li><li><input class="track-box" id="m6d-8" type="checkbox"/><label for="m6d-8">A month 6 self-score on the six skill areas, and a decision: promotion conversation, job applications or first paid work</label></li></ul></div>
+<div class="ai-block"><span class="ai-title">AI in your workflow · A6 · Honest evaluation</span><p>Report what your AI system really does, including where it fails.</p><ul class="checklist"><li><input class="track-box" id="m6a-1" type="checkbox"/><label for="m6a-1">Report evaluation results with the failures included</label></li><li><input class="track-box" id="m6a-2" type="checkbox"/><label for="m6a-2">Set cost and latency budgets and keep to them</label></li><li><input class="track-box" id="m6a-3" type="checkbox"/><label for="m6a-3">Write down where AI helped your own work and where it did not, from your AI log</label></li><li><input class="track-box" id="m6a-4" type="checkbox"/><label for="m6a-4">Review the watchlist: which tool or model changes would alter your design?</label></li></ul></div>
+<div class="gap-lens"><b>Market gap-fills inside this month</b><ul class="checklist"><li><input class="track-box" id="mg6-1" type="checkbox"/><label for="mg6-1">Pre-sales pack (6 h)</label></li></ul></div>
+<div class="arch-lens"><b>Architect lens</b>Client-facing design: lead a design discussion, estimate with assumptions, and separate prototype from production.</div>
+<div class="plan-lens"><b>Planning lens</b>Make the result usable for a non-technical decision maker: scenarios, uncertainty and limits in plain words.<ul class="checklist"><li><input class="track-box" id="mp6-1" type="checkbox"/><label for="mp6-1">Write a two-page planning memo from Geo Copilot output, with uncertainty stated, and have a planner who is not an engineer read it.</label></li></ul></div>
+<div class="dw-lens"><b>Deep-work target</b>Write the evaluation protocol for Geo Copilot, including the "I do not know" cases, before you run the agent.</div>
+<div class="course-lens"><b>Courses that feed this month</b><ul class="checklist"><li><input class="track-box" id="mc6-1" type="checkbox"/><label for="mc6-1">Agentic Coding: the GeoAI module (optional).</label></li></ul></div>
+<div class="money-lens"><b>Career and money step</b><ul class="checklist"><li><input class="track-box" id="mm6-1" type="checkbox"/><label for="mm6-1">Decide with evidence: a promotion conversation, applications to roles such as an Esri Solution Engineer or a data engineer, or first paid fixed-scope work (only if your contract allows it).</label></li><li><input class="track-box" id="mm6-2" type="checkbox"/><label for="mm6-2">If you will freelance, meet an accountant and set up the basics: registration, invoicing, insurance and a tax reserve.</label></li><li><input class="track-box" id="mm6-3" type="checkbox"/><label for="mm6-3">Review your savings rate and spending number.</label></li></ul></div>
+<div class="exit"><b>Exit test, end of month 6</b>Lead a 20-minute design discussion on one of your builds: requirements, options, trade-offs, risks and a price. Show the evaluation dashboard and say what you would not ship.<label class="pass"><input class="track-box" id="mx6" type="checkbox"/>I passed this without notes</label></div>
+<div class="cut-first"><b>Cut first if you fall behind</b>Dashboard styling, the third offer and the second case study. Never cut the evaluation protocol, the pre-sales demo or the decision.</div>
+<div class="proof-line"><b>Proof you can show</b>Geo Copilot repo and dashboard, two case studies, offers, application pack, month 6 score.</div>
+</div>
+</div></div>
+</section>
+<section id="extension">
+<div class="section-head">
+<span class="tag">After month 6</span>
+<h2>Months 7 to 12: depth and paid practice</h2>
+<p>After month 6 you hold the core of all six builds and the first proof of every market skill. Months 7 to 12 go deeper and start paid practice. The full week-by-week detail of the 12-month plan stays in the appendix of the page.</p>
+</div>
+<div class="pos-card">
+<div class="cm-wrap"><table class="cm"><thead><tr><th>Month</th><th>Theme</th><th>Depth work</th><th>Career step</th></tr></thead><tbody><tr><td>Month 7</td><td>Field Watch depth</td><td>A Telugu and English advisory with retrieval and citations. Cloud Native Remote Sensing: machine learning and embeddings.</td><td>First paid fixed-scope pilot with a friendly client, if your contract allows it.</td></tr><tr><td>Month 8</td><td>Grid Twin depth</td><td>Vector tiles, scale tests with Dask or Spark, the capacity scenario, and hands-on Utility Network if you have access.</td><td>Second case study published.</td></tr><tr><td>Month 9</td><td>Plan Reader depth</td><td>Text-to-SQL evaluation, agents and tracing, a second option comparison, and reading on land-use and agent-based models.</td><td>Test the planning offer with five planners or consultants.</td></tr><tr><td>Month 10</td><td>Geo Copilot depth</td><td>Evaluation dashboard version 2 and one foundation-model experiment with honest results.</td><td>Rate review using real project hours and costs.</td></tr><tr><td>Month 11</td><td>Freelance practice</td><td>A second client or repeat work, pricing and a proper contract template. AZ-305 only if clients ask for it.</td><td>Check tax reserve, insurance and pension with your accountant.</td></tr><tr><td>Month 12</td><td>Solution architect</td><td>Deliver or sell one fixed-scope architecture assessment, write a third case study and run the 12-month review.</td><td>Set the next 12 months and your savings target.</td></tr></tbody></table></div>
+<p class="callout">How the stages map onto the 6 months: months 1 to 3 are Stage 1 (Engineer), months 4 and 5 are Stage 2 (Engineer-architect), and month 6 starts Stage 3 (Solution architect) with the pre-sales pack and the design discussion. Months 7 to 12 deepen Stage 3 and start paid practice.</p>
+</div>
+</section>
+<section id="career">
+<div class="section-head">
+<span class="tag">Switching roles and money</span>
+<h2>Promotion, a role switch or freelance work, and financial freedom</h2>
+<p>Skills raise your income. Freedom depends mostly on how much you save and spend. Use these numbers as an illustration, not as advice.</p>
+</div>
+<div class="pos-grid"><div class="pos-card"><h3>Your three exits at month 6</h3><p>Promotion or a pay change at your current employer, a role switch (for example an Esri Solution Engineer or a Geo Data Engineer), or first paid freelance work. Decide with evidence from your builds, not from mood.</p></div><div class="pos-card"><h3>What a switch to an Esri-type role asks</h3><p>The Esri Solution Engineer posting asks for 5+ years of Esri technology, 3+ years in AEC or utilities, consulting and solution design, cloud and IT knowledge, Python and JavaScript, strong presentation skills and 25 to 50% travel. This plan gives you the data, cloud, Python and design parts. The 5+ years of Esri depth is the part it does not give, so say so openly and show the Utility Network mapping instead.</p></div><div class="pos-card"><h3>Pay evidence is thin</h3><p>The Eneco (Geo) Data Engineer posting copy shows EUR 71,000 to 100,000 gross for 1 to 3 years of experience. Freelance.nl Q1 2026 requested hourly rates for IT were EUR 117 for strategy and architecture, EUR 113 for analytics and big data, and EUR 107 for development. None of these is GIS-specific, so check live data.</p></div><div class="pos-card"><h3>Freedom arithmetic</h3><p>If you spend EUR 40,000 a year, the common 25x rule of thumb implies about EUR 1,000,000 invested. At a 5% real return, saving EUR 30,000 a year takes about 20 years, EUR 45,000 about 15 years and EUR 60,000 about 12 years. Freelance income also has to cover tax, insurance, pension, holidays and unbilled weeks. Ask an accountant before you plan around a day rate.</p></div></div>
+<p class="legacy-note" style="margin-top:16px">This is not financial, tax or legal advice. Check your employment contract before any paid work outside Spatial Eye, and verify rates and exam details yourself.</p>
+</section>
+<section id="habit">
+<div class="section-head">
+<span class="tag">How you prove it</span>
+<h2>A weekly rhythm, an architecture pack, and a score every four weeks</h2>
+<p>You ran this roadmap through a second assistant. Its 12-month plan reused the same six builds, and it did three things better: it set a weekly rhythm, it made architecture evidence part of every build, and it gave each phase an exit test. Those are merged into the phases below. The fundamentals, the AI practice and the builds that excite you stay as they were. That plan's own references were not checked, so verify anything you quote.</p>
+</div>
+<div class="pos-grid">
+<div class="pos-card">
+<h3>A week of 10 to 15 hours</h3>
+<table class="hab"><thead><tr><th>Activity</th><th>Hours</th><th>Typical output</th></tr></thead><tbody><tr><td>Learning</td><td>3 h</td><td>Notes and a small concept exercise</td></tr><tr><td>Hands-on building</td><td>5 h</td><td>A working feature or data workflow</td></tr><tr><td>Architecture</td><td>2 h</td><td>A diagram, an ADR, requirements or a risk review</td></tr><tr><td>Testing, review and portfolio</td><td>1 to 5 h</td><td>Tests, a benchmark, a demo or a case-study update</td></tr></tbody></table>
+<p class="callout"><b>Rule of thumb.</b> Learn the concept, build a small example, test it, then explain the architecture. Do not adopt a tool just because it is popular.</p>
+<p class="callout"><b>Scope first.</b> If a milestone slips, cut scope before you add study hours. A smaller, tested project is worth more than a broad, unreliable one.</p>
+</div>
+<div class="pos-card">
+<h3>The architecture pack</h3>
+<table class="hab"><thead><tr><th>Artifact</th><th>Question it answers</th></tr></thead><tbody><tr><td>Problem brief</td><td>Who is the user, what decision is supported, and what is out of scope?</td></tr><tr><td>Requirements and metrics</td><td>How is success measured: freshness, error, latency, cost or review effort?</td></tr><tr><td>Architecture diagrams</td><td>What are the system boundaries, components, data flows, deployment and controls?</td></tr><tr><td>ADRs</td><td>What options were considered, why was one chosen, and when should the decision be revisited?</td></tr><tr><td>Evaluation evidence</td><td>What tests, data checks, benchmarks and AI evaluations support the claims?</td></tr><tr><td>Operations and risk</td><td>How are failures, access, lineage, recovery, monitoring and cost handled?</td></tr><tr><td>Demo and case study</td><td>What works, what does not, what value does it give, and what remains for production?</td></tr></tbody></table>
+<p class="callout"><b>Flagships get the full pack,</b> with at least three ADRs: Field Watch, Grid Twin and Geo Copilot. <b>Supporting builds</b> (Send Window, Green Reach, Plan Reader) get a brief, one diagram, one ADR and tests. If Plan Reader is the one that excites you most, promote it.</p>
+</div>
+<div class="pos-card wide">
+<h3>Score yourself every four weeks</h3>
+<p>Score six areas from 0 to 3 on what you can demonstrate, not on how familiar the words feel: Python and software engineering, Spatial data and PostGIS, Cloud and architecture, Earth observation, AI evaluation, Architecture and communication.</p>
+<table class="hab"><thead><tr><th>Score</th><th>Level</th><th>Evidence</th></tr></thead><tbody><tr><td>0</td><td>Not yet understood</td><td>Cannot explain the concept or complete a basic example.</td></tr><tr><td>1</td><td>Can follow a guide</td><td>Can reproduce a tutorial but struggles to adapt it.</td></tr><tr><td>2</td><td>Can build and debug</td><td>Can implement independently, test the result and explain limitations.</td></tr><tr><td>3</td><td>Can design and defend</td><td>Can compare approaches, justify trade-offs, assess risk and explain the design to others.</td></tr></tbody></table>
+<p class="sub" style="margin-top:14px">Five questions to answer in writing each time</p>
+<ul style="margin:0;padding-left:18px;font-size:14px;color:var(--muted)"><li>Build evidence: what can I now build without copying a tutorial?</li><li>Testing evidence: which failure cases can I detect automatically?</li><li>Architecture evidence: which trade-off can I now explain convincingly?</li><li>Communication evidence: can a non-technical stakeholder understand the value and the limits?</li><li>Learning adjustment: which one or two gaps most constrain the next phase?</li></ul>
+</div>
+<div class="pos-card wide"><h3>Deep work: protect two blocks a week</h3><p>Ten to fifteen hours a week is not much, so protect the part that builds judgement. Two blocks a week, 2 to 3 hours each, on the hardest item, with the AI assistant closed. The blocks sit inside your building and architecture hours, not on top of them.</p><ul class="dw-rules"><li><b>Choose the question.</b> On Sunday, pick the hardest item of the week and write it as one question you cannot yet answer.</li><li><b>Fix the slots.</b> Same two slots every week. Phone away, notifications off, AI assistant closed. Docs and your own notes are fine.</li><li><b>Paper first.</b> Derive, sketch or write the test before you write the code. Plain files and a notebook beat a chat window here.</li><li><b>Five lines to close.</b> What I understood. What I still cannot explain. What I try next. Add them to the block log.</li><li><b>Check with AI afterwards.</b> Only after you have your own answer, ask AI to review it, and log the difference in the AI log.</li><li><b>Ticks are not progress.</b> If you tick more than you can explain, slow down. The exit tests and the four-weekly score are the real measure.</li></ul><p class="callout"><b>Short week?</b> In a short week, drop the videos and the small tickets. Never drop the blocks.</p></div></div>
+</section>
+<section id="builds">
+<div class="section-head">
+<span class="tag">What you will build</span>
+<h2>Six builds and three side quests</h2>
+<p>Each build starts from something in your own life or work, uses open data, and ends in a demo you can show in under a minute. The phases below teach what each build demands. Tick a build when it is live, and record the demo while it is fresh.</p>
+</div>
+<p class="build-group">Main line, one per phase</p>
+<div class="build-grid">
+<div class="build">
+<div class="top"><span class="tagchip">Climbing</span><span class="tagchip phase">Phase 1</span></div>
+<h3>Send Window</h3>
+<p>A command-line tool and one-page site that ranks climbing crags near Arnhem by distance and this week's forecast, and tells you the best dry window.</p>
+<p class="wow"><b>Wow</b>A message on Friday: Saturday morning, dry until 15:00, 90 minutes away.</p>
+<div class="stack-row"><span class="chip">OpenStreetMap</span><span class="chip">Open-Meteo</span><span class="chip">PostGIS KNN</span><span class="chip">Typer</span><span class="chip">Docker</span><span class="chip">pytest</span></div>
+<div class="shipped"><input class="track-box" id="b1" type="checkbox"/><label for="b1">Shipped, with a 60-second demo</label></div>
+</div>
+<div class="build">
+<div class="top"><span class="tagchip">Urban planning</span><span class="tagchip phase">Phase 2</span></div>
+<h3>Green Reach</h3>
+<p>A weekly pipeline that measures how many residents of a Dutch city live within 300 m of public green space (the 300 m part of the 3-30-300 rule) and writes a short planner's briefing.</p>
+<p class="wow"><b>Wow</b>The Monday briefing arrives by itself, with a map and a trend line.</p>
+<div class="stack-row"><span class="chip">PDOK</span><span class="chip">CBS</span><span class="chip">BAG</span><span class="chip">Airflow</span><span class="chip">dbt</span><span class="chip">Pandera</span></div>
+<div class="shipped"><input class="track-box" id="b2" type="checkbox"/><label for="b2">Shipped, with a 60-second demo</label></div>
+</div>
+<div class="build">
+<div class="top"><span class="tagchip">Agriculture</span><span class="tagchip phase">Phase 3</span></div>
+<h3>Field Watch</h3>
+<p>The week-one spark, grown up: a cloud pipeline that watches a plot near Tirupati through the season with Sentinel-2 and weather, and writes advice in Telugu and English.</p>
+<p class="wow"><b>Wow</b>An alert on your phone when a field's vegetation index drops against its own history.</p>
+<div class="stack-row"><span class="chip">Sentinel-2 / STAC</span><span class="chip">Azure Functions</span><span class="chip">Data Factory</span><span class="chip">Terraform</span><span class="chip">pgvector</span><span class="chip">Azure OpenAI</span></div>
+<p class="caveat">A learning build, not agronomic advice. Check anything actionable with a local agronomist.</p>
+<div class="shipped"><input class="track-box" id="b3" type="checkbox"/><label for="b3">Shipped, with a 60-second demo</label></div>
+</div>
+<div class="build">
+<div class="top"><span class="tagchip">Utility networks</span><span class="tagchip phase">Phase 4</span></div>
+<h3>Grid Twin</h3>
+<p>A digital twin of a synthetic power network (or public OpenStreetMap power data) with tracing, connectivity and "what if this substation fails" cascades, served as vector tiles and through an MCP server.</p>
+<p class="wow"><b>Wow</b>Click a substation and watch the outage spread across the map.</p>
+<div class="stack-row"><span class="chip">NetworkX / pgRouting</span><span class="chip">PostGIS</span><span class="chip">GeoParquet</span><span class="chip">MapLibre</span><span class="chip">MCP</span></div>
+<p class="caveat">Synthetic or public data only. Never real customer network data.</p>
+<div class="shipped"><input class="track-box" id="b4" type="checkbox"/><label for="b4">Shipped, with a 60-second demo</label></div>
+</div>
+<div class="build">
+<div class="top"><span class="tagchip">Urban planning + AI</span><span class="tagchip phase">Phase 5</span></div>
+<h3>Plan Reader</h3>
+<p>Click a parcel on the map and ask what the planning rules allow there. The answer quotes the exact passage from the planning documents, and refuses when the documents are silent.</p>
+<p class="wow"><b>Wow</b>A plain-language answer, the cited clause and the parcel highlighted, in a web map and in QGIS.</p>
+<div class="stack-row"><span class="chip">Ruimtelijkeplannen / DSO</span><span class="chip">pgvector</span><span class="chip">FastAPI</span><span class="chip">MapLibre</span><span class="chip">PyQGIS</span></div>
+<p class="caveat">Check which planning-document endpoints are open today. Not legal advice: the official source decides.</p>
+<div class="shipped"><input class="track-box" id="b5" type="checkbox"/><label for="b5">Shipped, with a 60-second demo</label></div>
+</div>
+<div class="build">
+<div class="top"><span class="tagchip">Capstone</span><span class="tagchip phase">Phase 6</span></div>
+<h3>Geo Copilot</h3>
+<p>An agent that uses your own MCP servers and APIs to answer spatial questions across the other builds, with an eval dashboard, guardrails and cost tracking.</p>
+<p class="wow"><b>Wow</b>Ask in Dutch or English, watch it plan, query, map and cite, then see its accuracy score for this release.</p>
+<div class="stack-row"><span class="chip">MCP</span><span class="chip">FastAPI</span><span class="chip">PostGIS</span><span class="chip">Evals</span><span class="chip">Tracing</span><span class="chip">Model swap</span></div>
+<div class="shipped"><input class="track-box" id="b6" type="checkbox"/><label for="b6">Shipped, with a 60-second demo</label></div>
+</div>
+</div>
+<p class="build-group">Side quests, pick the ones that pull you</p>
+<div class="build-grid">
+<div class="build">
+<div class="top"><span class="tagchip">Offshore</span><span class="tagchip phase">Phase 4 side quest</span></div>
+<h3>North Sea Neighbours</h3>
+<p>Map how offshore wind areas, cables, shipping lanes and protected areas overlap in the Dutch North Sea.</p>
+<p class="wow"><b>Wow</b>A conflict heat map you can scrub layer by layer.</p>
+<div class="stack-row"><span class="chip">EMODnet</span><span class="chip">Noordzeeloket</span><span class="chip">DuckDB spatial</span><span class="chip">GeoParquet</span><span class="chip">H3</span><span class="chip">deck.gl</span></div>
+<p class="caveat">Check each dataset's licence and current access before you build on it.</p>
+<div class="shipped"><input class="track-box" id="b7" type="checkbox"/><label for="b7">Shipped, with a 60-second demo</label></div>
+</div>
+<div class="build">
+<div class="top"><span class="tagchip">LIDAR</span><span class="tagchip phase">Phase 6 side quest</span></div>
+<h3>Tree Atlas</h3>
+<p>Detect and count trees from AHN point clouds for one neighbourhood and publish them as a 3D layer.</p>
+<p class="wow"><b>Wow</b>Fly through a neighbourhood and click any tree for its height and canopy size.</p>
+<div class="stack-row"><span class="chip">AHN</span><span class="chip">PDAL</span><span class="chip">Canopy height model</span><span class="chip">3D Tiles</span><span class="chip">Rasterio</span></div>
+<p class="caveat">Public AHN data only. Keep employer datasets out of it, even if the topic overlaps your day job.</p>
+<div class="shipped"><input class="track-box" id="b8" type="checkbox"/><label for="b8">Shipped, with a 60-second demo</label></div>
+</div>
+<div class="build">
+<div class="top"><span class="tagchip">India land data</span><span class="tagchip phase">Phase 5-6 side quest</span></div>
+<h3>Land Lens</h3>
+<p>A public-data map around Tirupati showing the airport, highways, industrial zones, water and slope, so any dropped pin gets a one-page area profile.</p>
+<p class="wow"><b>Wow</b>Drop a pin on any plot and get a profile in seconds.</p>
+<div class="stack-row"><span class="chip">OpenStreetMap</span><span class="chip">Sentinel-2</span><span class="chip">Copernicus DEM</span><span class="chip">FastAPI</span><span class="chip">MapLibre</span></div>
+<p class="caveat">Venture-style build: use personal time, public data only, and check your employment contract. It profiles places. It is not valuation or investment advice.</p>
+<div class="shipped"><input class="track-box" id="b9" type="checkbox"/><label for="b9">Shipped, with a 60-second demo</label></div>
+</div>
+</div>
+</section>
+<section class="legacy screen-only" id="overview">
+<div class="section-head"><span class="tag">Appendix</span><h2>The full 12-month detail</h2><p>The earlier six-phase plan, kept in full so your ticks and the week-by-week tables stay available. It is on the page only, and the 6-month plan above is the main route.</p></div>
+
+<div class="route">
+<div class="phase" id="p1">
+<div class="wp-marker">01</div>
+<div class="phase-card">
+<div class="ph-head"><h3>Engineering foundations</h3><span class="ph-time mono">wk 1-6 · ~78h</span></div>
+<div class="ship"><b>You ship · Build 1</b>Send Window, built to a professional standard: typed, tested and containerised, on a PostGIS schema you tuned yourself. Then carry the same standard back to one real script from work, with no customer data going into any AI tool.</div><div class="arch-lens"><b>Architect lens</b>Write the decision down: first ADRs, context and component diagrams, and the habit of naming the trade-off.</div><div class="plan-lens"><b>Planning lens</b>Map accuracy is a planning issue. A wrong CRS changes areas, distances and per-person numbers, and then the decision.<ul class="checklist"><li><input class="track-box" id="pm1-1" type="checkbox"/><label for="pm1-1">Make a 300 m buffer in WGS84 degrees and another in RD New (EPSG:28992) for a Dutch address. Write down the area and distance error.</label></li></ul></div><div class="dw-lens"><b>Deep-work target</b>Derive the RD New to WGS84 conversion on paper and code it yourself (p1-8). Then explain why your index beats the alternatives on the 1M-row table.</div><div class="course-lens"><b>Courses that feed this build</b><ul class="checklist"><li><input class="track-box" id="cr1-1" type="checkbox"/><label for="cr1-1">Python Foundation: only as a diagnostic. If you can do its geocoding assignment unaided, skip it.</label></li><li><input class="track-box" id="cr1-2" type="checkbox"/><label for="cr1-2">Portfolio website: make a small version once Send Window ships.</label></li></ul></div>
+<p class="objective">Turn "Python that works" into Python a senior engineer signs off on, and turn PostGIS familiarity into query-tuning fluency.</p>
+<div class="foundation-note"><b>Why fundamentals go first</b>Airflow becomes Dagster, Databricks becomes something else, this decade's foundation model is next decade's footnote. Big-O, relational algebra, the CAP theorem and how a datum transformation works do not expire. This phase is deliberately theory-heavy so every later tool is something you can judge, not only operate.</div>
+<p class="sub">Skills this build demands</p>
+<div class="stack-row">
+<span class="chip">pytest</span><span class="chip">Poetry / uv</span><span class="chip">Typer</span><span class="chip">Docker</span>
+<span class="chip">mypy</span><span class="chip">pre-commit</span><span class="chip">EXPLAIN ANALYZE</span><span class="chip">GiST / BRIN</span>
+<span class="chip">Data structures &amp; Big-O</span><span class="chip">Relational theory</span><span class="chip">Geodesy &amp; CRS math</span><span class="chip">CAP theorem</span>
+</div>
+<ul class="checklist">
+<li><input class="track-box" id="p1-1" type="checkbox"/><label for="p1-1">Package a script as an installable CLI with Typer + Poetry</label></li>
+<li><input class="track-box" id="p1-2" type="checkbox"/><label for="p1-2">Write pytest suites, including fixtures for GeoDataFrames</label></li>
+<li><input class="track-box" id="p1-3" type="checkbox"/><label for="p1-3">Containerize the tool with a multi-stage Docker build</label></li>
+<li><input class="track-box" id="p1-4" type="checkbox"/><label for="p1-4">Tune a slow PostGIS query with EXPLAIN ANALYZE + a spatial index</label></li>
+<li><input class="track-box" id="p1-5" type="checkbox"/><label for="p1-5">Add type hints and mypy checking to an existing project</label></li>
+<li><input class="track-box" id="p1-6" type="checkbox"/><label for="p1-6">Set up pre-commit (ruff, black, mypy) on a repo</label></li>
+<li><input class="track-box" id="p1-7" type="checkbox"/><label for="p1-7">Explain, in writing, why your chosen spatial index beats the alternatives for a specific query shape (not just "it's faster")</label></li>
+<li><input class="track-box" id="p1-8" type="checkbox"/><label for="p1-8">Derive a datum/projection transformation by hand for one Dutch CRS pair (e.g. RD New ↔ WGS84) instead of only calling pyproj</label></li>
+<li><input class="track-box" id="p1-9" type="checkbox"/><label for="p1-9">Argue the CAP-theorem trade-off behind one real storage choice in a pipeline you've built</label></li>
+</ul>
+<div class="ai-block">
+<span class="ai-title">AI in your workflow · A1 · Pair-programming with discipline</span>
+<p>Learn to work with a coding agent without handing it your judgment.</p>
+<ul class="checklist">
+<li><input class="track-box" id="a1-1" type="checkbox"/><label for="a1-1">Write the spec and the failing tests yourself, let an agent implement, and review every diff before merging</label></li>
+<li><input class="track-box" id="a1-2" type="checkbox"/><label for="a1-2">Run one small task with and without AI and log the time and the defects</label></li>
+<li><input class="track-box" id="a1-3" type="checkbox"/><label for="a1-3">Have an AI quiz you on one fundamental (CRS math or indexes) and answer before it reveals anything</label></li>
+<li><input class="track-box" id="a1-4" type="checkbox"/><label for="a1-4">Add a project instructions file (CLAUDE.md or AGENTS.md) to a repo covering conventions, CRS rules and how to run the tests</label></li>
+</ul>
+</div>
+<div class="wk-block"><details class="wk"><summary>Week by week, wk 1 to 6</summary><table class="wk-table"><tbody><tr><td>Wk 1</td><td>Project setup</td><td>Create the Send Window repo. Write the user problem, scope and acceptance criteria. Set up the environment and README. Add the AGENTS.md file (a1-4).</td></tr><tr><td>Wk 2</td><td>Python structure</td><td>Refactor a script into functions and modules. Handle invalid inputs, missing data and errors.</td></tr><tr><td>Wk 3</td><td>Testing and logging</td><td>Add pytest tests, fixtures and logging for normal and edge cases. Write one spec and its failing test first (a1-1).</td></tr><tr><td>Wk 4</td><td>Reproducibility</td><td>Pin dependencies and add a Docker setup. Run the project from a clean environment.</td></tr><tr><td>Wk 5</td><td>PostGIS and CRS</td><td>Review spatial indexes, EXPLAIN ANALYZE and CRS assumptions. Benchmark one query and write the index notes (p1-4, p1-7). Derive RD New to WGS84 by hand (p1-8).</td></tr><tr><td>Wk 6</td><td>Interfaces and diagrams</td><td>Add a small CLI or API. Draw context and component diagrams. Write three initial ADRs and the CAP note (p1-9).</td></tr></tbody></table></details><div class="deliv"><p class="sub">Architecture deliverables for this build</p><ul class="checklist"><li><input class="track-box" id="d1-1" type="checkbox"/><label for="d1-1">Problem brief and acceptance criteria</label></li><li><input class="track-box" id="d1-2" type="checkbox"/><label for="d1-2">Test suite and a reproducible setup</label></li><li><input class="track-box" id="d1-3" type="checkbox"/><label for="d1-3">Context and component diagrams</label></li><li><input class="track-box" id="d1-4" type="checkbox"/><label for="d1-4">Three initial ADRs</label></li><li><input class="track-box" id="d1-5" type="checkbox"/><label for="d1-5">Index notes and the CAP note</label></li></ul></div><div class="exit"><b>Exit test, week 6</b>Explain each module without notes, write a test for a new function, diagnose a failed query and run the project cleanly from a fresh environment. Walk through your index choice and one CRS conversion. If any of this fails, reinforce the foundations before adding cloud services.<label class="pass"><input class="track-box" id="x1" type="checkbox"/>I passed this without notes</label></div></div></div>
+</div>
+<div class="phase" id="p2">
+<div class="wp-marker">02</div>
+<div class="phase-card">
+<div class="ph-head"><h3>Pipelines &amp; orchestration</h3><span class="ph-time mono">wk 7-14 · ~100h</span></div>
+<div class="ship"><b>You ship · Build 2</b>Green Reach: PDOK, CBS and BAG ingestion, validated, dbt-modelled, orchestrated by Airflow, tested in CI and landing in PostGIS, with a weekly briefing written from the numbers. It is your ITC thesis topic, run as production engineering.</div><div class="arch-lens"><b>Architect lens</b>Quality attributes in a pipeline: reliability, freshness, data contracts and cost, and what you trade for each.</div><div class="plan-lens"><b>Planning lens</b>Ask the planning question first: does every neighbourhood have fair access to green space, and what would change that? Straight-line buffers overstate access.<ul class="checklist"><li><input class="track-box" id="pm2-1" type="checkbox"/><label for="pm2-1">Compare a 300 m straight-line buffer with a 300 m walking-network area for the same neighbourhoods. Report who loses access.</label></li><li><input class="track-box" id="pm2-2" type="checkbox"/><label for="pm2-2">Test whether low access clusters in space with Moran's I, and write what it does and does not tell a planner.</label></li></ul></div><div class="dw-lens"><b>Deep-work target</b>Write the validation rules and the golden-set questions for Green Reach on paper before you code a single check.</div><div class="course-lens"><b>Courses that feed this build</b><ul class="checklist"><li><input class="track-box" id="cr2-1" type="checkbox"/><label for="cr2-1">Agentic Coding, modules 1 and 2 and the livability assignment, after your by-hand items are done. It doubles as a planning exercise.</label></li><li><input class="track-box" id="cr2-2" type="checkbox"/><label for="cr2-2">QGIS Expressions: optional, as a reference for the planning methods.</label></li></ul></div>
+<p class="objective">Move from "I ran a script" to "I run a pipeline someone else can trust": scheduled, tested, and alerting when it breaks.</p>
+<p class="sub">Skills this build demands</p>
+<div class="stack-row">
+<span class="chip">Airflow / Dagster</span><span class="chip">dbt</span><span class="chip">Great Expectations</span><span class="chip">Pandera</span><span class="chip">GitHub Actions</span>
+</div>
+<ul class="checklist">
+<li><input class="track-box" id="p2-1" type="checkbox"/><label for="p2-1">Build a multi-task Airflow DAG with retries and failure alerting</label></li>
+<li><input class="track-box" id="p2-2" type="checkbox"/><label for="p2-2">Model a transformation layer in dbt with tests and docs</label></li>
+<li><input class="track-box" id="p2-3" type="checkbox"/><label for="p2-3">Add data-quality checks with Pandera or Great Expectations</label></li>
+<li><input class="track-box" id="p2-4" type="checkbox"/><label for="p2-4">Wire CI (GitHub Actions) to lint and test the pipeline on every push</label></li>
+<li><input class="track-box" id="p2-5" type="checkbox"/><label for="p2-5">Schedule an incremental ingestion job, not a full reload</label></li>
+<li><input class="track-box" id="p2-6" type="checkbox"/><label for="p2-6">Document the pipeline's data lineage end to end</label></li>
+</ul>
+<div class="ai-block">
+<span class="ai-title">AI in your workflow · A2 · LLMs inside pipelines</span>
+<p>Use a model as one step in a pipeline, and prove it works before you trust it.</p>
+<ul class="checklist">
+<li><input class="track-box" id="a2-1" type="checkbox"/><label for="a2-1">Extract structured fields from messy text (planning documents, for example) with a JSON schema, validation and retries</label></li>
+<li><input class="track-box" id="a2-2" type="checkbox"/><label for="a2-2">Build a golden set of 30 to 50 labelled cases and score the extraction automatically on every change</label></li>
+<li><input class="track-box" id="a2-3" type="checkbox"/><label for="a2-3">Let an LLM draft dbt model descriptions and test ideas, then edit them by hand</label></li>
+<li><input class="track-box" id="a2-4" type="checkbox"/><label for="a2-4">Generate a weekly briefing where every number comes from SQL and the model only writes the sentences</label></li>
+</ul>
+</div>
+<div class="wk-block"><details class="wk"><summary>Week by week, wk 7 to 14</summary><table class="wk-table"><tbody><tr><td>Wk 7</td><td>Source discovery</td><td>Choose a Dutch urban area. Find public green-space, population and access datasets. Record licence and update frequency.</td></tr><tr><td>Wk 8</td><td>ETL and quality</td><td>Build repeatable ingestion. Validate schema, nulls, geometry, CRS, duplicates and missing records.</td></tr><tr><td>Wk 9</td><td>Spatial analysis</td><td>Calculate a first accessibility measure. Document distance assumptions and the limits of proximity versus walkability.</td></tr><tr><td>Wk 10</td><td>Data modelling</td><td>Create staging and analytical models with tests for keys, nulls, accepted values and spatial rules.</td></tr><tr><td>Wk 11</td><td>Orchestration</td><td>Automate the pipeline with retries, idempotency and clear failure logs.</td></tr><tr><td>Wk 12</td><td>CI and reproducibility</td><td>Run automated checks in the Git workflow. Verify that code changes trigger them.</td></tr><tr><td>Wk 13</td><td>Data product</td><td>Create the map, summary table and short briefing. Add lineage and a freshness indicator.</td></tr><tr><td>Wk 14</td><td>Architecture review</td><td>Present data flow, quality controls and trade-offs. Simulate a failure and document recovery.</td></tr></tbody></table></details><div class="deliv"><p class="sub">Architecture deliverables for this build</p><ul class="checklist"><li><input class="track-box" id="d2-1" type="checkbox"/><label for="d2-1">Source register with licences and update frequency</label></li><li><input class="track-box" id="d2-2" type="checkbox"/><label for="d2-2">Data-quality checks and a data contract</label></li><li><input class="track-box" id="d2-3" type="checkbox"/><label for="d2-3">Lineage and freshness indicator</label></li><li><input class="track-box" id="d2-4" type="checkbox"/><label for="d2-4">Architecture diagram</label></li><li><input class="track-box" id="d2-5" type="checkbox"/><label for="d2-5">Failure and recovery notes</label></li></ul></div><div class="exit"><b>Exit test, week 14</b>Rerun the pipeline without corrupting or duplicating outputs. Detect bad source data. Explain the meaning and the limits of the accessibility result.<label class="pass"><input class="track-box" id="x2" type="checkbox"/>I passed this without notes</label></div></div></div>
+</div>
+<div class="phase" id="p3">
+<div class="wp-marker">03</div>
+<div class="phase-card">
+<div class="ph-head"><h3>Cloud architecture, Azure</h3><span class="ph-time mono">wk 15-24 · ~122h</span></div>
+<div class="ship"><b>You ship · Build 3</b>Field Watch on Azure: scheduled Sentinel-2 and weather ingestion, PySpark processing for the heavy raster work, everything provisioned with Terraform, plus an AI advisory layer in Telugu and English. Point the same pipeline at a Dutch city and you get an urban heat-island layer for free.
+            <span class="side">Reuses the pipeline from Build 2, now elastic and managed.</span></div><div class="arch-lens"><b>Architect lens</b>Cloud reference design: identity, storage, networking and cost, and when local, serverless or managed processing is justified.</div><div class="plan-lens"><b>Planning lens</b>Land-use change is the planner's raw material. Agriculture and urban edges both show in satellite time series, and every index is a proxy with an error.<ul class="checklist"><li><input class="track-box" id="pm3-1" type="checkbox"/><label for="pm3-1">Detect land-cover change between two years near Tirupati. Write one paragraph on what the result cannot tell you (cloud, season, resolution).</label></li></ul></div><div class="dw-lens"><b>Deep-work target</b>Draw the Azure reference design for Field Watch, with identity, storage and cost, before you open the portal.</div><div class="course-lens"><b>Courses that feed this build</b><ul class="checklist"><li><input class="track-box" id="cr3-1" type="checkbox"/><label for="cr3-1">Cloud Native Remote Sensing, modules 1 to 3 and the NDVI guided project. Build on Planetary Computer and Azure, not Colab.</label></li></ul></div>
+<p class="objective">Everything above, but elastic, managed and defensible in an interview at an Azure shop, which is most of the Dutch enterprise and utility market you already sell into.</p>
+<p class="sub">Skills this build demands</p>
+<div class="stack-row">
+<span class="chip">Data Factory</span><span class="chip">Databricks (PySpark)</span><span class="chip">ADLS Gen2</span><span class="chip">Azure Functions</span>
+<span class="chip">Synapse</span><span class="chip">Terraform / Bicep</span><span class="chip">AKS basics</span><span class="chip">STAC APIs</span>
+</div>
+<ul class="checklist">
+<li><input class="track-box" id="p3-1" type="checkbox"/><label for="p3-1">Recreate the Phase 2 pipeline with Azure Data Factory as orchestrator</label></li>
+<li><input class="track-box" id="p3-2" type="checkbox"/><label for="p3-2">Process a large raster or point-cloud dataset in Databricks with PySpark</label></li>
+<li><input class="track-box" id="p3-3" type="checkbox"/><label for="p3-3">Provision the environment with Terraform, not click-ops</label></li>
+<li><input class="track-box" id="p3-4" type="checkbox"/><label for="p3-4">Deploy an Azure Function triggered by a Blob Storage upload</label></li>
+<li><input class="track-box" id="p3-5" type="checkbox"/><label for="p3-5">Query Sentinel-2 imagery via Microsoft Planetary Computer's STAC API</label></li>
+<li><input class="track-box" id="p3-6" type="checkbox"/><label for="p3-6">Work through the Azure data engineering learning content on Microsoft Learn (the DP-203 exam is retired). Look at DP-700 only if clients ask.</label></li>
+</ul>
+<div class="ai-block">
+<span class="ai-title">AI in your workflow · A3 · AI on Azure and inside the database</span>
+<p>Put retrieval and models where the data already lives, with secrets and costs under control.</p>
+<ul class="checklist">
+<li><input class="track-box" id="a3-1" type="checkbox"/><label for="a3-1">Store embeddings in Postgres with pgvector and run a hybrid (keyword plus vector) search over a document set</label></li>
+<li><input class="track-box" id="a3-2" type="checkbox"/><label for="a3-2">Build a RAG answer that cites its source passages and refuses when nothing relevant is found</label></li>
+<li><input class="track-box" id="a3-3" type="checkbox"/><label for="a3-3">Call a hosted model through Azure OpenAI or AI Foundry with keys in Key Vault, and log cost and latency per call</label></li>
+<li><input class="track-box" id="a3-4" type="checkbox"/><label for="a3-4">Work through the DP-800 skills (SQL AI Developer Associate) and sit the exam if it is still open</label></li>
+</ul>
+</div>
+<div class="cert-note fix"><span class="badge">DP-800</span>Certifications: DP-203 was retired by Microsoft on 31 March 2025, so it is no longer on this plan. DP-800 (SQL AI Developer Associate) is a current exam and maps to the AI blocks. Check the live Microsoft page, price and skills outline before you book. AZ-305 comes later and only if clients ask for it.</div>
+<div class="wk-block"><details class="wk"><summary>Week by week, wk 15 to 24</summary><table class="wk-table"><tbody><tr><td>Wk 15</td><td>Cloud concepts</td><td>Learn subscriptions, resource groups, identity, storage, networking, regions and shared responsibility. Draw a cloud context diagram.</td></tr><tr><td>Wk 16</td><td>Storage and access</td><td>Store a sample dataset in a sandbox if available. Define access boundaries and credential handling. Set budget alerts where possible.</td></tr><tr><td>Wk 17</td><td>Sentinel-2 and STAC</td><td>Discover scenes. Inspect dates, bands, cloud cover, spatial coverage and metadata.</td></tr><tr><td>Wk 18</td><td>Raster and NDVI</td><td>Build repeatable processing. Mask clouds where feasible, calculate NDVI and record resolution, CRS and assumptions.</td></tr><tr><td>Wk 19</td><td>Time series and QA</td><td>Compare dates. Handle missing and cloudy scenes and assess how quality affects conclusions.</td></tr><tr><td>Wk 20</td><td>Ingestion patterns</td><td>Design ingestion with suitable Azure storage and orchestration. Implement a small workflow or simulate managed services.</td></tr><tr><td>Wk 21</td><td>Compute choices</td><td>Compare local Python with Functions, Data Factory or Databricks patterns. Justify when each fits.</td></tr><tr><td>Wk 22</td><td>Temporal analytics</td><td>Combine imagery, weather and boundaries. Define a baseline and test a simple change or anomaly rule.</td></tr><tr><td>Wk 23</td><td>AI explanation</td><td>Generate an explanation from verified measurements and quality flags. Avoid unsupported causal claims. Work through the A3 items.</td></tr><tr><td>Wk 24</td><td>Architecture review</td><td>Publish the map or report, quality summary, cost estimate and diagrams. Demo source to insight.</td></tr></tbody></table></details><div class="deliv"><p class="sub">Architecture deliverables for this build</p><ul class="checklist"><li><input class="track-box" id="d3-1" type="checkbox"/><label for="d3-1">EO pipeline diagram and STAC catalogue note</label></li><li><input class="track-box" id="d3-2" type="checkbox"/><label for="d3-2">Raster specification and uncertainty report</label></li><li><input class="track-box" id="d3-3" type="checkbox"/><label for="d3-3">Azure diagram with identity, storage, orchestration, logging and cost boundaries</label></li><li><input class="track-box" id="d3-4" type="checkbox"/><label for="d3-4">ADR comparing local, serverless and managed processing</label></li><li><input class="track-box" id="d3-5" type="checkbox"/><label for="d3-5">Measured baseline evaluation</label></li></ul></div><div class="exit"><b>Exit test, week 24</b>Explain scene selection, the analytical limits, the scaling strategy and which cloud services are not yet justified. Remember that NDVI is an indicator, not proof of the cause of a change in vegetation.<label class="pass"><input class="track-box" id="x3" type="checkbox"/>I passed this without notes</label></div></div></div>
+</div>
+<div class="phase" id="p4">
+<div class="wp-marker">04</div>
+<div class="phase-card">
+<div class="ph-head"><h3>Big geospatial data &amp; architecture</h3><span class="ph-time mono">wk 25-32 · ~98h</span></div>
+<div class="ship"><b>You ship · Build 4</b>Grid Twin: a synthetic or public-data power network modelled as a lakehouse (bronze, silver, gold), traced and failure-tested in the database, served as vector tiles and exposed to agents through an MCP server.
+            <span class="side">Side quest: North Sea Neighbours, which exercises the same big-data stack on public offshore data.</span></div><div class="arch-lens"><b>Architect lens</b>Platform design from non-functional requirements: scale, latency, availability, security and recovery, with a threat model.</div><div class="plan-lens"><b>Planning lens</b>Grid capacity is now a planning constraint. Where homes, heat pumps and chargers can go depends on network headroom.<ul class="checklist"><li><input class="track-box" id="pm4-1" type="checkbox"/><label for="pm4-1">On synthetic data, add heat pumps and chargers per neighbourhood in three scenarios. List which feeders go over capacity first.</label></li></ul></div><div class="dw-lens"><b>Deep-work target</b>Fill in the storage decision matrix for Grid Twin and write its threat model before you build the lakehouse.</div><div class="course-lens"><b>Courses that feed this build</b><ul class="checklist"><li><input class="track-box" id="cr4-1" type="checkbox"/><label for="cr4-1">Cloud Native Remote Sensing: DuckDB, zonal statistics and scaling.</label></li><li><input class="track-box" id="cr4-2" type="checkbox"/><label for="cr4-2">Agentic Coding: agent skills and using MCP servers. You still build your own MCP server over PostGIS.</label></li></ul></div>
+<p class="objective">Datasets that do not fit in a GeoDataFrame stop being a wall, and you start designing data architecture instead of only querying it.</p>
+<p class="sub">Skills this build demands</p>
+<div class="stack-row">
+<span class="chip">Apache Sedona</span><span class="chip">DuckDB (spatial)</span><span class="chip">GeoParquet</span><span class="chip">COG</span><span class="chip">STAC</span><span class="chip">Tippecanoe / Martin</span><span class="chip">Overture Maps</span>
+</div>
+<ul class="checklist">
+<li><input class="track-box" id="p4-1" type="checkbox"/><label for="p4-1">Run a spatial join at 10M+ rows with Sedona or DuckDB-spatial</label></li>
+<li><input class="track-box" id="p4-2" type="checkbox"/><label for="p4-2">Convert a vector dataset to GeoParquet and benchmark vs. shapefile/GeoJSON</label></li>
+<li><input class="track-box" id="p4-3" type="checkbox"/><label for="p4-3">Publish a raster as a Cloud-Optimized GeoTIFF with a STAC item</label></li>
+<li><input class="track-box" id="p4-4" type="checkbox"/><label for="p4-4">Design bronze / silver / gold layers for one dataset end to end</label></li>
+<li><input class="track-box" id="p4-5" type="checkbox"/><label for="p4-5">Generate and serve vector tiles for a large dataset with Tippecanoe + Martin</label></li>
+<li><input class="track-box" id="p4-6" type="checkbox"/><label for="p4-6">Resolve one theme's entities against Overture Maps' GERS IDs and compare coverage/freshness against PDOK/BAG</label></li>
+</ul>
+<div class="ai-block">
+<span class="ai-title">AI in your workflow · A4 · Agent-facing data interfaces</span>
+<p>Agents are becoming a main user of data platforms. Learn to expose your data to them safely.</p>
+<ul class="checklist">
+<li><input class="track-box" id="a4-1" type="checkbox"/><label for="a4-1">Build an MCP server over PostGIS that exposes a few narrow, well-described tools instead of raw SQL by default</label></li>
+<li><input class="track-box" id="a4-2" type="checkbox"/><label for="a4-2">Lock it down: read-only role, row-level security, statement timeout, row caps and an audit log</label></li>
+<li><input class="track-box" id="a4-3" type="checkbox"/><label for="a4-3">Write schema and column descriptions plus a data contract so an agent knows units, CRS and caveats</label></li>
+<li><input class="track-box" id="a4-4" type="checkbox"/><label for="a4-4">Connect it to a chat or coding agent and test five real spatial questions, including one deliberate prompt-injection attempt hidden in a feature name</label></li>
+</ul>
+</div>
+<div class="wk-block"><details class="wk"><summary>Week by week, wk 25 to 32</summary><table class="wk-table"><tbody><tr><td>Wk 25</td><td>Requirements</td><td>Define users, workload, data volume, latency, availability, access and quality needs.</td></tr><tr><td>Wk 26</td><td>Storage design</td><td>Compare PostGIS, GeoParquet and object storage against query and update patterns.</td></tr><tr><td>Wk 27</td><td>Performance</td><td>Benchmark spatial joins and indexes on a synthetic or public network. Record dataset size and conditions.</td></tr><tr><td>Wk 28</td><td>API and map delivery</td><td>Expose selected features through an API or OGC-compatible service. Validate inputs and pagination. Vector tiles are optional.</td></tr><tr><td>Wk 29</td><td>Scale concepts</td><td>Try DuckDB spatial or Sedona. Decide whether distributed processing is actually needed.</td></tr><tr><td>Wk 30</td><td>Security</td><td>Define roles, data boundaries, secret handling and actions an agent must never take. Build the read-only MCP role (A4).</td></tr><tr><td>Wk 31</td><td>Operations</td><td>Add health checks, error logs and a recovery runbook. Document backup and restore expectations.</td></tr><tr><td>Wk 32</td><td>Architecture review</td><td>Deliver the system design and demo. Explain scale limits and what would change for production.</td></tr></tbody></table></details><div class="deliv"><p class="sub">Architecture deliverables for this build</p><ul class="checklist"><li><input class="track-box" id="d4-1" type="checkbox"/><label for="d4-1">Context, component and deployment diagrams</label></li><li><input class="track-box" id="d4-2" type="checkbox"/><label for="d4-2">Storage decision matrix and performance report</label></li><li><input class="track-box" id="d4-3" type="checkbox"/><label for="d4-3">API contract</label></li><li><input class="track-box" id="d4-4" type="checkbox"/><label for="d4-4">Security and threat model</label></li><li><input class="track-box" id="d4-5" type="checkbox"/><label for="d4-5">ADRs on storage, serving and scaling</label></li><li><input class="track-box" id="d4-6" type="checkbox"/><label for="d4-6">Reliability and recovery plan</label></li></ul></div><div class="exit"><b>Exit test, week 32</b>Defend your design choices with requirements and measurements, not fashion. Name the smallest architecture that satisfies the use case.<label class="pass"><input class="track-box" id="x4" type="checkbox"/>I passed this without notes</label></div></div></div>
+</div>
+<div class="phase" id="p5">
+<div class="wp-marker">05</div>
+<div class="phase-card">
+<div class="ph-head"><h3>Data products &amp; app integration</h3><span class="ph-time mono">wk 33-40 · ~90h</span></div>
+<div class="ship"><b>You ship · Build 5</b>Plan Reader: a FastAPI service, a MapLibre web map and a PyQGIS plugin that all answer "what may be built here?" from planning documents, with cited passages. It is a one-person version of the product pattern behind Spatial Eye's own suite.
+            <span class="side">Side quest: Land Lens, a public-data area profile for any pin around Tirupati.</span></div><div class="arch-lens"><b>Architect lens</b>AI solution design: grounding, evaluation, a risk register and a provider abstraction, with the cost trade-offs written down.</div><div class="plan-lens"><b>Planning lens</b>Plans are legal and political text. A planner needs the exact citation, the date and the status, and a tool that says when it does not know.<ul class="checklist"><li><input class="track-box" id="pm5-1" type="checkbox"/><label for="pm5-1">Compare two land-use options for a public or made-up site on five criteria. Show the trade-offs, not one score.</label></li><li><input class="track-box" id="pm5-2" type="checkbox"/><label for="pm5-2">Run the 20-question planning test below through Plan Reader and score it.</label></li></ul></div><div class="dw-lens"><b>Deep-work target</b>List the prompt-injection and failure cases for Plan Reader by hand before you add any guardrail.</div><div class="course-lens"><b>Courses that feed this build</b><ul class="checklist"><li><input class="track-box" id="cr5-1" type="checkbox"/><label for="cr5-1">Building Your First QGIS Plugin, for the Plan Reader plugin.</label></li><li><input class="track-box" id="cr5-2" type="checkbox"/><label for="cr5-2">Agentic Coding: QGIS multicriteria overlay and sensitivity analysis, for the option comparison.</label></li></ul></div>
+<p class="objective">A pipeline that ends in a database table is not a product. This is goal ⑥, plugging your work into web and desktop applications, and it turns an engineer into a product engineer.</p>
+<p class="sub">Skills this build demands</p>
+<div class="stack-row">
+<span class="chip">FastAPI</span><span class="chip">OGC API - Features</span><span class="chip">MapLibre GL / deck.gl</span><span class="chip">PyQGIS plugins</span><span class="chip">TiTiler</span>
+</div>
+<ul class="checklist">
+<li><input class="track-box" id="p5-1" type="checkbox"/><label for="p5-1">Serve pipeline output through a FastAPI + GeoJSON / OGC API - Features endpoint</label></li>
+<li><input class="track-box" id="p5-2" type="checkbox"/><label for="p5-2">Build a MapLibre or deck.gl frontend that consumes that API</label></li>
+<li><input class="track-box" id="p5-3" type="checkbox"/><label for="p5-3">Write a PyQGIS plugin that pulls from your API straight into QGIS</label></li>
+<li><input class="track-box" id="p5-4" type="checkbox"/><label for="p5-4">Serve dynamic raster tiles with TiTiler</label></li>
+<li><input class="track-box" id="p5-5" type="checkbox"/><label for="p5-5">Deploy the API and frontend to Azure (App Service or AKS)</label></li>
+<li><input class="track-box" id="p5-6" type="checkbox"/><label for="p5-6">Document the API with OpenAPI/Swagger so a stranger could use it</label></li>
+</ul>
+<div class="ai-block">
+<span class="ai-title">AI in your workflow · A5 · Agents inside products</span>
+<p>Put an agent in front of your product, then measure how often it is right.</p>
+<ul class="checklist">
+<li><input class="track-box" id="a5-1" type="checkbox"/><label for="a5-1">Give an agent your FastAPI endpoints as tools and add a human approval step before any write</label></li>
+<li><input class="track-box" id="a5-2" type="checkbox"/><label for="a5-2">Build a text-to-SQL eval set for spatial questions (CRS mix-ups, geography vs geometry units, ST_DWithin distances) and track accuracy per release</label></li>
+<li><input class="track-box" id="a5-3" type="checkbox"/><label for="a5-3">Add tracing for prompts, tool calls, latency and cost</label></li>
+<li><input class="track-box" id="a5-4" type="checkbox"/><label for="a5-4">Put the model call behind an interface and prove you can swap vendors, or run an open-weight model locally</label></li>
+</ul>
+</div>
+<div class="wk-block"><details class="wk"><summary>Week by week, wk 33 to 40</summary><table class="wk-table"><tbody><tr><td>Wk 33</td><td>LLM failure modes</td><td>Compare direct and grounded answers. Document hallucination, ambiguity, stale knowledge and prompt-injection risks.</td></tr><tr><td>Wk 34</td><td>Document ingestion</td><td>Extract text and metadata. Chunk documents and keep source references.</td></tr><tr><td>Wk 35</td><td>Retrieval evaluation</td><td>Build the embedding and retrieval workflow. Check that expected passages come back and compare settings.</td></tr><tr><td>Wk 36</td><td>Grounded answers</td><td>Generate answers with citations. Decline when the sources do not support a response.</td></tr><tr><td>Wk 37</td><td>API and map</td><td>Expose the workflow through an API and an optional map. Keep document evidence apart from map-derived facts.</td></tr><tr><td>Wk 38</td><td>Evaluation and safety</td><td>Test answerable, unanswerable and ambiguous questions. Measure retrieval, correctness, citation support and refusal.</td></tr><tr><td>Wk 39</td><td>Security and deployment</td><td>Review permissions, prompt injection, logging, retention and the deployment boundary.</td></tr><tr><td>Wk 40</td><td>Product review</td><td>Publish the demo, evaluation report, limitations and RAG architecture diagram.</td></tr></tbody></table></details><div class="deliv"><p class="sub">Architecture deliverables for this build</p><ul class="checklist"><li><input class="track-box" id="d5-1" type="checkbox"/><label for="d5-1">RAG diagram and document metadata design</label></li><li><input class="track-box" id="d5-2" type="checkbox"/><label for="d5-2">Retrieval and answer benchmark</label></li><li><input class="track-box" id="d5-3" type="checkbox"/><label for="d5-3">Risk register</label></li><li><input class="track-box" id="d5-4" type="checkbox"/><label for="d5-4">Model and provider abstraction decision, with cost trade-offs</label></li></ul></div><div class="exit"><b>Exit test, week 40</b>Demonstrate reliable cases, failure cases and appropriate refusals. A strong AI portfolio documents its limits instead of hiding them.<label class="pass"><input class="track-box" id="x5" type="checkbox"/>I passed this without notes</label></div></div></div>
+</div>
+<div class="phase" id="p6">
+<div class="wp-marker">06</div>
+<div class="phase-card">
+<div class="ph-head"><h3>Geo-AI &amp; differentiation</h3><span class="ph-time mono">wk 41-48+ · ~90h</span></div>
+<div class="ship"><b>You ship · Build 6, the capstone</b>Geo Copilot: an agent that works across your own MCP servers and APIs to answer spatial questions in Dutch or English, with an eval dashboard, guardrails and cost per question on show. Domain depth, pipeline engineering and agentic AI in one build.
+            <span class="side">Side quest: Tree Atlas, tree detection from AHN LIDAR as a 3D layer.</span></div><div class="arch-lens"><b>Architect lens</b>Client-facing design: lead a design discussion, estimate with assumptions, and separate prototype from production.</div><div class="plan-lens"><b>Planning lens</b>Make the result usable for a non-technical decision maker: scenarios, uncertainty and limits in plain words.<ul class="checklist"><li><input class="track-box" id="pm6-1" type="checkbox"/><label for="pm6-1">Write a two-page planning memo from Geo Copilot output, with uncertainty stated, and have a planner who is not an engineer read it.</label></li></ul></div><div class="dw-lens"><b>Deep-work target</b>Write the evaluation protocol for Geo Copilot, including the "I do not know" cases, before you run the agent.</div><div class="course-lens"><b>Courses that feed this build</b><ul class="checklist"><li><input class="track-box" id="cr6-1" type="checkbox"/><label for="cr6-1">Agentic Coding: the GeoAI module.</label></li><li><input class="track-box" id="cr6-2" type="checkbox"/><label for="cr6-2">Cloud Native Remote Sensing: machine learning and embeddings.</label></li></ul></div>
+<p class="objective">The layer few people in Dutch GIS consultancy have yet, and what makes you the go-to person instead of one of many competent GIS engineers. Start sampling it early, in parallel with phases 3 to 5.</p>
+<p class="sub">Skills this build demands</p>
+<div class="stack-row">
+<span class="chip">scikit-learn / XGBoost</span><span class="chip">Pretrained EO models (Clay, Prithvi)</span><span class="chip">Geo-embeddings</span><span class="chip">PDAL (LIDAR)</span><span class="chip">LangChain / agents</span><span class="chip">CityGML / 3D Tiles</span>
+</div>
+<ul class="checklist">
+<li><input class="track-box" id="p6-1" type="checkbox"/><label for="p6-1">Fine-tune a pretrained remote-sensing foundation model (e.g. Clay, Prithvi) on a small labeled sample, rather than training a CNN from scratch</label></li>
+<li><input class="track-box" id="p6-2" type="checkbox"/><label for="p6-2">Classify a LIDAR point cloud (ground / vegetation / building) with PDAL</label></li>
+<li><input class="track-box" id="p6-3" type="checkbox"/><label for="p6-3">Build a small LLM agent that turns natural-language questions into PostGIS queries</label></li>
+<li><input class="track-box" id="p6-4" type="checkbox"/><label for="p6-4">Generate a 3D city-model slice (CityGML or 3D Tiles) from your own data</label></li>
+<li><input class="track-box" id="p6-5" type="checkbox"/><label for="p6-5">Use a location/geo-embedding, not raw lat/long, as a feature in one classification or regression task</label></li>
+<li><input class="track-box" id="p6-6" type="checkbox"/><label for="p6-6">Write up one Geo-AI experiment as a public case study</label></li>
+</ul>
+<div class="ai-block">
+<span class="ai-title">AI in your workflow · A6 · Honest evaluation</span>
+<p>The skill that separates an AI engineer from an AI user is knowing exactly where the system fails.</p>
+<ul class="checklist">
+<li><input class="track-box" id="a6-1" type="checkbox"/><label for="a6-1">Compare a foundation-model embedding against a classic baseline on one task and report where it loses</label></li>
+<li><input class="track-box" id="a6-2" type="checkbox"/><label for="a6-2">Publish an eval dashboard for the capstone agent: accuracy, refusal rate and cost per question</label></li>
+<li><input class="track-box" id="a6-3" type="checkbox"/><label for="a6-3">Write a short risk note on what the agent must never do, and enforce it in code rather than in the prompt</label></li>
+</ul>
+</div>
+<div class="watch-note"><b>On the radar, not on the checklist yet</b>Gaussian-splatting 3D reality capture, live streaming feeds into map platforms and zero-shot geospatial foundation models are moving fast but are still too immature or narrow to commit hours to today. When one is ready, Phase 1's fundamentals make picking it up a rebuild, not a relearn. Revisit this list every 6 months.</div>
+<div class="wk-block"><details class="wk"><summary>Week by week, wk 41 to 48</summary><table class="wk-table"><tbody><tr><td>Wk 41</td><td>Tool calling</td><td>Define approved operations, such as querying a known dataset, summarising a metric or retrieving a source.</td></tr><tr><td>Wk 42</td><td>Tool interface and MCP</td><td>Implement a limited interface. Validate arguments, restrict permissions and return structured results.</td></tr><tr><td>Wk 43</td><td>Geo-AI evaluation</td><td>Test spatial correctness, tool choice, unsupported claims, citations and ambiguous requests. Categorise the failures.</td></tr><tr><td>Wk 44</td><td>Guardrails</td><td>Use read-only defaults, validation, least privilege and confirmation for consequential actions. Test adversarial inputs.</td></tr><tr><td>Wk 45</td><td>Capstone integration</td><td>Connect one project, preferably Field Watch or Green Reach, to the assistant. Do not merge all projects.</td></tr><tr><td>Wk 46</td><td>Operations and cost</td><td>Measure latency and model usage. Estimate cost. Document logging, monitoring, fallbacks and recovery.</td></tr><tr><td>Wk 47</td><td>Portfolio and interviews</td><td>Polish repos, diagrams, demos, case studies and your CV. Prepare a 5-minute demo and a deeper explanation.</td></tr><tr><td>Wk 48</td><td>Final review</td><td>Present the capstone, threat model, evaluation, ADRs, cost assumptions and a production-readiness roadmap.</td></tr></tbody></table></details><div class="deliv"><p class="sub">Architecture deliverables for this build</p><ul class="checklist"><li><input class="track-box" id="d6-1" type="checkbox"/><label for="d6-1">Component diagram and typed tool contract</label></li><li><input class="track-box" id="d6-2" type="checkbox"/><label for="d6-2">Evaluation report or dashboard</label></li><li><input class="track-box" id="d6-3" type="checkbox"/><label for="d6-3">Security and human-oversight design</label></li><li><input class="track-box" id="d6-4" type="checkbox"/><label for="d6-4">Deployment and cost estimate</label></li><li><input class="track-box" id="d6-5" type="checkbox"/><label for="d6-5">Final case study that separates prototype from production</label></li></ul></div><div class="exit"><b>Exit test, week 48</b>Lead a design discussion, defend trade-offs, demonstrate a working solution and name the remaining production work. This supports a career move but does not guarantee senior architect readiness.<label class="pass"><input class="track-box" id="x6" type="checkbox"/>I passed this without notes</label></div></div></div>
+</div>
+</div>
+</section>
+<section id="courses">
+<div class="section-head">
+<span class="tag">Courses you found</span>
+<h2>Which courses fit, and where they go</h2>
+<p>You found seven Spatial Thoughts courses. Four fit the plan well, two fit only on a condition, and one is better skipped. Each course below is tied to the build it feeds, so it serves a deliverable and does not become a goal of its own.</p>
+</div>
+<div class="pos-card">
+<div class="cm-wrap"><table class="cm"><thead><tr><th>Course</th><th>Fit</th><th>Phase</th><th>How to use it</th><th>Watch out</th></tr></thead><tbody><tr><td>Cloud Native Remote Sensing with Python</td><td>High</td><td>Phase 3, 4, 6</td><td>Field Watch: STAC, xarray, Dask, cloud masking, NDVI time series for field boundaries. Phase 4: DuckDB, zonal statistics, scaling. Phase 6: classification with embeddings.</td><td>Intermediate level, so do it after Python and pipelines. Parts use Google Colab, Earth Engine and Coiled, so build Field Watch on Azure and Planetary Computer.</td></tr><tr><td>Agentic Coding for Geospatial</td><td>High, with timing</td><td>Phase 2, 4, 5, 6</td><td>Modules 1 and 2 and the livability assignment in Phase 2. Agent skills and MCP in Phase 4. QGIS multicriteria overlay and sensitivity in Phase 5. GeoAI in Phase 6.</td><td>Only after the by-hand items (RD New conversion, index notes). It teaches using an MCP server, so still build your own over PostGIS. Needs Claude Pro or higher. Videos due end of November 2026.</td></tr><tr><td>Building Your First QGIS Plugin</td><td>Medium-high</td><td>Phase 5</td><td>The PyQGIS plugin for Plan Reader.</td><td>The page code has a typo ($crs should probably be &amp;crs). Written for QGIS LTR 3.44, so check your version.</td></tr><tr><td>Building Your Geospatial Portfolio Website</td><td>Medium-high</td><td>Phase 1 end</td><td>A small site after Send Window ships, then add each build and case study.</td><td>Remove home address, date of birth and ID numbers before pasting a CV into an AI tool. Do not name clients publicly without checking your contract.</td></tr><tr><td>Python Foundation for Spatial Analysis</td><td>Only if your Python is weak</td><td>Phase 1</td><td>A diagnostic: try the geocoding assignment unaided. If it takes you an hour or two, skip the course.</td><td>Beginner level and it overlaps the Python material in your project. No testing, typing or SQL, so it cannot replace Phase 1.</td></tr><tr><td>QGIS Expressions Masterclass</td><td>Low-medium</td><td>Phase 2, optional</td><td>A short refresher. The overlay and nearest-feature functions suit the planning method items.</td><td>You likely know QGIS already. Use it as a reference.</td></tr><tr><td>Automating GIS Workflows with QGIS</td><td>Low</td><td>Skip</td><td>Nothing the plan needs that you do not already cover.</td><td>The page says it is no longer maintained and it does not cover PyQGIS.</td></tr></tbody></table></div>
+</div>
+<div class="pos-grid" style="margin-top:16px">
+<div class="pos-card"><h3>Ground rules</h3><ul class="dw-rules"><li><b>Courses feed builds.</b> Finishing a course is not an exit test. Take only the modules the current build needs.</li><li><b>One at a time.</b> Use the 3-hour learning slot. Stop when you can build the deliverable without the course.</li><li><b>Keys and notes.</b> Keep API keys out of chats and git (use an environment file). A personal notes base holds public learning notes only, never customer or HR material.</li><li><b>Public data only.</b> Colab and any cloud notebook get public or synthetic data only.</li></ul></div>
+<div class="pos-card"><h3>Before you start any of them</h3><p>Course pages were read in November 2026. They give no total hours. Check price, version and whether videos are available before you start.</p><p class="source-list">Sources: <a href="https://courses.spatialthoughts.com/agentic-coding-geospatial.html">Agentic Coding for Geospatial</a> · <a href="https://courses.spatialthoughts.com/python-remote-sensing.html">Cloud Native Remote Sensing</a> · <a href="https://courses.spatialthoughts.com/geospatial-portfolio-workshop.html">Portfolio website</a> · <a href="https://courses.spatialthoughts.com/qgis-plugin-workshop.html">First QGIS plugin</a> · <a href="https://courses.spatialthoughts.com/python-foundation.html">Python Foundation</a> · <a href="https://courses.spatialthoughts.com/qgis-expressions.html">QGIS Expressions</a> · <a href="https://courses.spatialthoughts.com/automating-gis-workflows.html">Automating GIS Workflows</a>.</p></div>
+</div>
+</section>
+<section id="planning">
+<div class="section-head">
+<span class="tag">Urban planning plus AI</span>
+<h2>The planning craft that goes with the builds</h2>
+<p>You want to get better at joining AI and urban planning. The builds carry some of that, but not the planning craft. This section adds it, so you become a specialist in planning and AI, not an engineer who happens to use urban data. Your SPA and ITC background is the edge, so use it.</p>
+</div>
+<div class="pos-grid">
+<div class="pos-card">
+<h3>Two planning flagships</h3>
+<p>Each one gets a written planning question and a one-page output, so it answers something and does not only run.</p>
+<div class="fl-group"><h4>Green Reach</h4><p>Does every neighbourhood in your chosen municipality have fair access to green space, and what would change that? Use the 3-30-300 idea (3 trees in view, 30% canopy, 300 m to green space) as a frame, not a legal standard. Output: a one-page planning memo with a map, the method, the limits and one recommendation.</p></div><div class="fl-group"><h4>Plan Reader</h4><p>Can a planner get a correct, cited answer about a plan, and does the tool say so when it cannot answer? Output: a one-page evaluation note with the score from the 20-question test and the failures you found.</p></div>
+</div>
+<div class="pos-card">
+<h3>The 20-question planning test</h3>
+<p>Twenty questions about public plan documents. Ten have a clear answer in one document. Five need two documents. Five cannot be answered from the documents. Score three things: the right answer, the right citation, and a correct refusal on the last five. Set your pass mark before you run it.</p>
+<p class="callout"><b>Why it matters.</b> A planning tool that sounds sure and cites the wrong rule is worse than no tool. Refusing correctly is part of the score.</p>
+</div>
+<div class="pos-card wide">
+<h3>Planning methods, by phase</h3>
+<table class="pm"><tbody><tr><td>Network accessibility</td><td>Isochrones, walking-network catchments and gravity or two-step floating catchment measures. Tools to look at: OSMnx, pandana, r5py.</td><td>Phase 2</td></tr><tr><td>Spatial statistics</td><td>Moran's I, local clusters and a simple spatial regression with PySAL. Know when a pattern is real and when it is noise.</td><td>Phase 2</td></tr><tr><td>Land-cover change</td><td>Compare two dates, state the error sources, and avoid claiming more than the pixels support.</td><td>Phase 3</td></tr><tr><td>Capacity scenarios</td><td>Test what a growth scenario does to a network or a service, on synthetic or public data only.</td><td>Phase 4</td></tr><tr><td>Option comparison</td><td>A short multi-criteria comparison that keeps the trade-offs visible instead of hiding them in one score.</td><td>Phase 5</td></tr><tr><td>Communicating uncertainty</td><td>A memo a councillor could read: what we know, what we assume, what could change the answer.</td><td>Phase 6</td></tr><tr><td>Land-use and agent models</td><td>Read one UrbanSim paper and one agent-based land-use paper by month 9. Write half a page on when each fits. Do not build one yet.</td><td>Reading only</td></tr></tbody></table>
+<p class="callout">Each phase card also has a planning lens, a tickable method item and a deep-work target.</p>
+</div>
+<div class="pos-card wide">
+<h3>Dutch planning context, to learn as you go</h3>
+<dl class="mk"><dt>Law and platform</dt><dd>The Omgevingswet came into force on 1 January 2024. The Digitaal Stelsel Omgevingswet (DSO) is the national platform where plans and rules are published. Learn how the omgevingsvisie (vision) and the omgevingsplan (municipal rules) are structured.</dd><dt>Open data to build on</dt><dd>PDOK, CBS, BAG and 3DBAG, plus published plan documents. Check what is open before you rely on it. Use public data only.</dd></dl>
+<p class="source-list">These planning notes come from public sources checked in November 2026. Check the details on the official sites before you quote them. Use public documents only, never customer material. Sources: <a href="https://omgevingsweb.nl/nieuws/omgevingswet-gaat-in-op-1-januari-2024/">Omgevingsweb on the Omgevingswet start date</a> · <a href="https://journal.hep.com.cn/jfr/EN/10.1007/s11676-022-01523-z">Introducing the 3-30-300 rule (Journal of Forestry Research)</a>.</p>
+</div>
+</div>
+</section>
+<section id="architect">
+<div class="section-head">
+<span class="tag">Engineer first, then architect</span>
+<h2>The path to freelance solution architect</h2>
+<p>Clients pay a solution architect for judgement, and judgement comes from having built and run these systems. So the order is engineer first, then architect, aimed at freelance work. The six builds are the evidence for each step. You asked for solution architect advancement after engineering experience, because it suits freelance work. This section makes that order explicit.</p>
+<p class="callout">How the stages map onto the 6 months: months 1 to 3 are Stage 1 (Engineer), months 4 and 5 are Stage 2 (Engineer-architect), and month 6 starts Stage 3 (Solution architect) with the pre-sales pack and the design discussion. Months 7 to 12 deepen Stage 3 and start paid practice.</p></div>
+<div class="stage-grid"><div class="stage"><span class="sn">Stage 1</span><h3>Engineer</h3><p class="when">Phases 1 to 3, weeks 1 to 24</p><p>Prove you can build it and run it. Send Window, Green Reach and Field Watch shipped with tests, CI, a deployment and a measured result.</p><p class="gate">Gate to stage 2: the week 24 exit test passed, and you can explain every design choice in your own builds and show where each one broke.</p></div><div class="stage"><span class="sn">Stage 2</span><h3>Engineer-architect</h3><p class="when">Phases 4 and 5, weeks 25 to 40</p><p>Design under constraints. Grid Twin shows platform design from requirements, a threat model and a storage decision matrix. Plan Reader shows an AI solution design with a risk register.</p><p class="gate">Gate to stage 3: the week 40 exit test passed, and you can defend a design to a sceptical reviewer and name the smallest architecture that works.</p></div><div class="stage"><span class="sn">Stage 3</span><h3>Solution architect</h3><p class="when">Phase 6, weeks 41 to 48</p><p>Own the client decision. Geo Copilot is the capstone, and you lead design discussions, estimate with stated assumptions and separate prototype from production.</p><p class="gate">Goal: a fixed-scope architecture assessment you could sell tomorrow, backed by two case studies and a sample deliverable.</p></div><div class="stage"><span class="sn">After the plan</span><h3>Beyond month 12</h3><p class="when">Months 13 to 24, a suggestion</p><p>Months 13 to 15: package two or three fixed-scope offers and test them in five conversations. Months 16 to 18: deliver one or two small engagements under a proper contract and write them up with permission. Months 19 to 21: take Azure certificates only if clients ask for them. Months 22 to 24: raise your rate with evidence and decide between freelance full time and a hybrid.</p><p class="gate">Dates are a guide, not a contract. Adjust after each four-week score.</p></div></div>
+<div class="pos-grid">
+<div class="pos-card">
+<h3>Freelance practice, by stage</h3>
+<p>Small, checkable steps that turn the builds into something a client can buy. Use public or synthetic data only, and do not do any paid work until your contract question is settled.</p>
+<div class="fl-group"><h4>By week 24 (stage 1)</h4><ul class="checklist"><li><input class="track-box" id="f1-1" type="checkbox"/><label for="f1-1">Read your employment contract for side-work, non-compete and IP clauses, and get written clarity from your employer before you take any paid work.</label></li><li><input class="track-box" id="f1-2" type="checkbox"/><label for="f1-2">Write a one-page statement: who you help, with which problem, using which strengths (utility networks, urban planning, geodata).</label></li><li><input class="track-box" id="f1-3" type="checkbox"/><label for="f1-3">List 20 target clients and the roles that buy architecture, from public information only: grid operators, water boards, municipalities, engineering consultancies, energy-transition firms.</label></li></ul></div><div class="fl-group"><h4>By week 40 (stage 2)</h4><ul class="checklist"><li><input class="track-box" id="f2-1" type="checkbox"/><label for="f2-1">Write a sample architecture assessment of a public or synthetic system, for example Grid Twin, in the format a client would receive: summary, findings, options, recommendation, risks.</label></li><li><input class="track-box" id="f2-2" type="checkbox"/><label for="f2-2">Draft a fixed-scope offer from it: scope, deliverables, duration, assumptions, what is out of scope, and a price you will check against live market data.</label></li><li><input class="track-box" id="f2-3" type="checkbox"/><label for="f2-3">Practise estimating: break one build into tasks, give a range and list the assumptions behind it.</label></li></ul></div><div class="fl-group"><h4>Weeks 41 to 48 and after (stage 3)</h4><ul class="checklist"><li><input class="track-box" id="f3-1" type="checkbox"/><label for="f3-1">Run three mock client design discussions, with a peer or an AI playing a sceptical client, on public data only. Write down the questions you could not answer.</label></li><li><input class="track-box" id="f3-2" type="checkbox"/><label for="f3-2">Publish two case studies that separate prototype from production, with no customer data.</label></li><li><input class="track-box" id="f3-3" type="checkbox"/><label for="f3-3">Talk to an accountant and, where needed, a lawyer about KVK registration, VAT, liability insurance, contract terms and the Dutch false self-employment rules. This is not legal or tax advice.</label></li><li><input class="track-box" id="f3-4" type="checkbox"/><label for="f3-4">Decide how you will find clients: your network, LinkedIn, agencies and platforms, direct approach. Public sector work may require Dutch.</label></li></ul></div>
+</div>
+<div class="pos-card">
+<h3>Three offers to adapt</h3>
+<p>Examples of fixed-scope offers that fit your background. Change them after your first five conversations.</p>
+<div class="offers" style="grid-template-columns:1fr;"><div class="offer"><b>Geodata pipeline health check</b>About 1 to 2 weeks, fixed scope. Review an existing pipeline for reliability, data quality and cost. Deliver findings and a prioritised plan.</div><div class="offer"><b>Geospatial platform design sprint</b>About 2 to 4 weeks. Requirements, options, ADRs, a target architecture and an estimate.</div><div class="offer"><b>AI readiness for geodata</b>About 2 weeks. Where AI helps, data and security prerequisites, an evaluation plan and a small proof-of-concept plan.</div></div>
+</div>
+<div class="pos-card wide">
+<h3>What the market says, and what to verify</h3>
+<p>These are secondary sources, collected in October 2026. Check each one yourself and ask an adviser before you rely on it. This is not legal, tax or financial advice.</p>
+<dl class="mk"><dt>Rates</dt><dd>A recruitment platform quotes roughly 80 to 100 euros per hour excluding VAT for a solution architect (undated marketing page). A 2026 guide lists 95 to 135 euros per hour for a data architect or ML engineer, without stating its basis. Treat both as rough ceilings for experienced freelancers, not a starting point, and check live assignments and peers before you price. Sources: <a href="https://www.freelance.nl/solution-architect">freelance.nl</a> · <a href="https://consultant.dev/blog/it-consultant-netherlands-2026">consultant.dev guide</a>.</dd><dt>How clients hire</dt><dd>The same guide says more Dutch clients route freelancers through agencies or payroll providers, prefer clear statements of work and fixed scope, and that public sector work is procured through framework contracts and often needs Dutch. Sources: <a href="https://consultant.dev/blog/it-consultant-netherlands-2026">consultant.dev guide</a>.</dd><dt>Dutch false self-employment rules</dt><dd>Enforcement of the Wet DBA started on 1 January 2025. One guide describes a soft landing in 2026 and stricter enforcement from 2027, and a replacement law, the Wet VBAR, was planned. The status of all of this was not confirmed from an official source. Ask an adviser before you sign a contract. Sources: <a href="https://bieb.knab.nl/ondernemen/handhaving-wet-dba-dit-betekent-het-voor-jou">Knab on Wet DBA enforcement</a>.</dd><dt>Azure architect certificate</dt><dd>Microsoft Learn lists Azure Solutions Architect Expert as requiring the Azure Administrator Associate certificate plus exam AZ-305, which covers identity, governance and monitoring, data storage, business continuity and infrastructure design. The page was updated in April 2026. A certificate is optional supporting evidence, and clients check your reference cases first. Sources: <a href="https://learn.microsoft.com/certifications/azure-solutions-architect">Microsoft Learn</a>.</dd></dl>
+</div>
+</div>
+</section>
+<section id="positioning">
+<div class="section-head">
+<span class="tag">Cashing it in</span>
+<h2>Turning the build log into a paycheck</h2>
+<p>Skills only pay if the market can see them. A short, plain note on where this combination sits and how to make it visible.</p>
+</div>
+<div class="pos-grid">
+<div class="pos-card">
+<h3>Why this combination is scarce</h3>
+<p>Most GIS specialists stop at desktop tools and never touch orchestration, cloud infrastructure as code or AI engineering. Most data engineers have no spatial reasoning and would not spot a projection error that corrupts a dashboard. You are building the thin overlap: domain depth (utility networks, Dutch spatial standards, urban planning), a modern data platform, and the ability to put AI into products and into your own workflow safely. The overlap, not any single skill, is what commands a premium. As routine coding gets cheaper, judgment, domain knowledge and trustworthy systems matter more.</p>
+<p>Titles worth targeting as the roadmap progresses:</p>
+<ul class="title-list">
+<li><span class="role-name">Geospatial Data Engineer</span>: pipelines and cloud, spatial-aware</li>
+<li><span class="role-name">Spatial Data Platform / Architecture Engineer</span>: after phases 3 and 4</li>
+<li><span class="role-name">Geo-AI Engineer</span>: after Phase 6, still a rare title</li>
+<li><span class="role-name">Geospatial Solutions / DaaS Product Engineer</span>: matches your Spatial Eye trajectory directly</li>
+<li><span class="role-name">Freelance Geospatial Solution Architect</span>: after phase 5 and the engineering track, on fixed-scope offers</li></ul>
+<p>The clearest hard number comes from North America, where postings disclose pay more consistently. A 2026 analysis of 343 salary-disclosing geospatial postings puts <b>Geospatial Software &amp; Data Engineering at a $167,250 median, the highest of eight categories</b>, with Cloud/DevSecOps second at $150,000. Dutch and EU figures run lower in nominal terms, but there is no reason to expect the pattern (engineering and cloud skills outearning GIS-analyst skills in the same field) to stop at the Atlantic.</p>
+<p class="source-list">Check current EU ranges yourself rather than trusting a fixed number here: <a href="https://www.geo-careers.com/posts/geospatial-salaries-2026/" rel="noopener" target="_blank">GEO CAREERS, Geospatial Salaries 2026</a>, <a href="https://www.glassdoor.com/Salaries/amsterdam-data-engineer-salary-SRCH_IL.0,9_IM1112_KO10,23.htm" rel="noopener" target="_blank">Glassdoor Amsterdam data engineer</a>, <a href="https://www.payscale.com/research/NL/Job=Data_Engineer/Salary" rel="noopener" target="_blank">PayScale Netherlands</a>, <a href="https://www.salaryexpert.com/salary/job/data-engineer/netherlands" rel="noopener" target="_blank">SalaryExpert Netherlands</a>.</p>
+</div>
+<div class="pos-card">
+<h3>Make it visible</h3>
+<p><b>Record a 60-second demo for every build.</b> A short screen capture, a repo with an architecture diagram, and a screenshot of the map beat a list of tool names. Pin the builds from phases 2, 5 and 6 on GitHub.</p>
+<p><b>Publish your evals, failures included.</b> A page showing where your agent gets things wrong reads as seniority, because most AI demos hide it.</p>
+<p><b>Write the build, not only the code.</b> A short case study per build, covering the problem, the design choices and what broke, shows how you think.</p>
+<p><b>Use your real story.</b> "I learned by building things from my own life, and I measured where AI helped and where it did not" is specific and believable. Lean on it in interviews.</p>
+<p><b>Certify selectively.</b> DP-800 is already on your list and fits the AI blocks. DP-203 is retired. Everything else is better proven by a repo than a badge.</p>
+</div>
+</div>
+</section>
+<footer>
+<div class="rule-line"></div>
+<p>Built from your CV and your project files, not a template. Revisit this page as your tracker.<span class="screen-only"> Progress saves in this browser.</span> Pace is a guide, not a contract. If a phase takes nine weeks instead of eight, the plan is working.</p>
+<p>Check the facts, figures and tool choices here yourself before you act on them, especially pay figures, exam details and data-access terms. Before you share this page with anyone, check that you are comfortable showing the personal aspirations, employer and client names it contains.</p>
+</footer>
+</div>
+<script>
+(function(){
+  var KEY = 'geo-roadmap-progress-v1';
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('input.track-box'));
+  var state = {};
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) state = JSON.parse(raw) || {};
+  } catch (e) { state = {}; }
+
+  function save(){
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function updateProgress(){
+    var scope = boxes.filter(function(b){ return b.closest('#sixmonths'); });
+    var total = scope.length;
+    var done = scope.filter(function(b){ return b.checked; }).length;
+    var pct = total ? Math.round((done/total)*100) : 0;
+    var fill = document.getElementById('overall-fill');
+    var pctEl = document.getElementById('overall-pct');
+    if (fill) fill.style.width = pct + '%';
+    if (pctEl) pctEl.textContent = pct + '% · ' + done + '/' + total + ' items checked';
+  }
+
+  boxes.forEach(function(box){
+    try {
+      if (state[box.id]) box.checked = true;
+    } catch(e) {}
+    box.addEventListener('change', function(){
+      state[box.id] = box.checked;
+      save();
+      updateProgress();
+    });
+  });
+
+  updateProgress();
+})();
+</script><script>window.addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.open=true;});});</script>
+</body>
+</html>
